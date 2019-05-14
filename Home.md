@@ -5,8 +5,7 @@
 **Welcome to the mapmyindia-maps-vectorSDK-android-sample-withREST-beta wiki!**
 
 In this section you will find documentation for 
-- [REST APIs]()
-REST APIs module is a custom module for developers to consume our RESTful APIs within their applications, easily, and without having to develop such functionality from scratch.
+- REST APIs module is a custom module for developers to consume our RESTful APIs within their applications, easily, and without having to develop such functionality from scratch.
 
 This wiki will be continually enhanced to offer more insights and reference material on how to best utilize our Vector SDK for Android.
 
