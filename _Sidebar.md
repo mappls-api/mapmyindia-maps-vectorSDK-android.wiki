@@ -7,5 +7,5 @@
 	* [Driving Distance - Time Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Driving-Distance-Time-Matrix-API)
 	* [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Routing-API)
 	* [Geocoding API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Geocode-API-Legacy)
-	* [Routing API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Routing-API-Legacy)
+	* [Routing API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android-sample-withREST-beta/wiki/Routing-API---Legacy)
 	* [Distance Matrix API - Legacy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-iOS-sample-withREST-beta/wiki/Driving-Distance-Matrix-API-Legacy)
