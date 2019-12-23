@@ -6,7 +6,7 @@ Nearby search, enables you to add discovery and search of nearby POIs by searchi
 Class used for search nearby places is MapmyIndiaNearby. This class contains the static class Builder. Create the object of the MapmyIndiaNearby.Builder class, which contains the method setLocation() which takes the latitude and longitude parameters around which you want to see nearby places, and another method setKeyword() which takes keyword parameter for category.
 
 #### Java
-```json  
+```java  
 new MapmyIndiaNearby.Builder()  
 .setKeyword("Parking")  
 .setLocation(28,77)  
@@ -24,7 +24,7 @@ t.printStackTrace();
 });
 ```
 #### Kotlin
-```json
+```kotlin
 MapmyIndiaNearby.Builder<MapmyIndiaNearby.Builder<*>>()  
 .setLocation(28, 77)  
 .setKeyword("Parking")  
