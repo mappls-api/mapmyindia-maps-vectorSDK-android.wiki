@@ -6,7 +6,7 @@ The Autosuggest helps users to complete queries faster by adding intelligent sea
 Class used for auto suggest search is MapmyIndiaAutosuggest. This class contains the static class Builder. Create the object of the **MapmyIndiaAutoSuggest**. **Builder** class, which contains the metThod setQuery() which takes the query parameter to get the autosuggest search.
 
 #### Java
-```json
+```java
 new MapmyIndiaAutosuggest.Builder<>()  
 .setLocation(28,77)  
 .setQuery("mmi000").build().enqueueCall(new Callback<AutoSuggestAtlasResponse>() {  
@@ -23,7 +23,7 @@ t.printStackTrace();
 ```
 ```
 #### Kotlin
-```json
+```kotlin
 MapmyIndiaAutosuggest.Builder<MapmyIndiaAutosuggest.Builder<*>>()  
 .setLocation(28,77)  
 .setQuery("mmi000").  
