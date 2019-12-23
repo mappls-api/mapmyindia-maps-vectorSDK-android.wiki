@@ -6,7 +6,7 @@ The Driving Distance provides driving distance and estimated time to go from a s
 Class used for Driving Distance is MapmyIndiaDistanceMatrix. This class contains the static class Builder. Create the object of the MapmyIndiaDistanceMatrix.Builder class, which contains the method setCenter() which takes the point parameter which inserts the specified position at the beginning of the coordinates list and the method setCoordinates() which takes the list of coordinates for the direction services.
 
 #### Java
-```json
+```java
   ArrayList<Point> coordinates=new ArrayList<>();  
   
 coordinates.add(Point.fromLngLat(80.502113, 8.916787));
@@ -31,7 +31,7 @@ t.printStackTrace();
 });  
 ```
 #### Kotlin
-```json
+```kotlin
 val coordinates : ArrayList1<Point> = ArrayList1()  
 coordinates.add(Point.fromLngLat(80.502113, 8.916787))  
 coordinates.add(Point.fromLngLat(28.5505073, 77.2689367))  
