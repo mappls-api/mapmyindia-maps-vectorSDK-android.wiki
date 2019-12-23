@@ -7,7 +7,7 @@ Class used for reverse geocoding is MapmyIndiaReverseGeoCode. This class contain
 
 #### Java
 ```java
-**new MapmyIndiaReverseGeoCode.Builder()  
+new MapmyIndiaReverseGeoCode.Builder()  
 .setLocation(28,77)  
 .build().enqueueCall(new Callback<PlaceResponse>() {  
 @Override  
@@ -19,7 +19,7 @@ Timber.e(new Gson().toJson(response.body()));
 public  void  onFailure(Call<PlaceResponse> call, Throwable t) {  
 t.printStackTrace();  
 }  
-});**
+});
 ```
 #### Kotlin
 ```kotlin
