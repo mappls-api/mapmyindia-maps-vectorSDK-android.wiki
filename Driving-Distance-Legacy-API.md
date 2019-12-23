@@ -6,43 +6,48 @@ Class used for Driving Distance is MapmyIndiaDistanceLegacy. This class contains
 
 #### Java
 ```java
-ArrayList<Point> coordinates=new ArrayList<>();  
-  
-coordinates.add(Point.fromLngLat(77.25,28.9231));  
-  
-new MapmyIndiaDistanceLegacy.Builder()  
-.setCenter(Point.fromLngLat(77.23,28.1231))  
-.setCoordinates(coordinates)  
-.build().enqueueCall(new Callback<LegacyDistanceResponse>() {  
-@Override  
-public  void  onResponse(Call<LegacyDistanceResponse> call, Response<LegacyDistanceResponse> response) {  
-Timber.e(new Gson().toJson(response.body()));  
-}  
-  
-@Override  
-public  void  onFailure(Call<LegacyDistanceResponse> call, Throwable t) {  
-t.printStackTrace(); }  
-});
+        ArrayList<Point> coordinates=new ArrayList<>();
+        coordinates.add(Point.fromLngLat(77.25,28.9231));
+
+        new MapmyIndiaDistanceLegacy.Builder()
+          .setCenter(Point.fromLngLat(77.23,28.1231))
+          .setCoordinates(coordinates)
+          .build()
+          .enqueueCall(new Callback<LegacyDistanceResponse>() {
+            @Override
+            public  void  onResponse(@NonNull Call<LegacyDistanceResponse> call,
+                                     @NonNull Response<LegacyDistanceResponse> response) {
+                Timber.e(new Gson().toJson(response.body()));
+            }
+
+            @Override
+            public  void  onFailure(@NonNull Call<LegacyDistanceResponse> call,
+                                    @NonNull Throwable t) {
+                t.printStackTrace(); }
+        });
 ```
 #### Kotlin
 ```kotlin
-val coordinates = ArrayList()  
-  
-coordinates.add(Point.fromLngLat(77.25, 28.9231))  
-  
-MapmyIndiaDistanceLegacy.Builder()  
-.setCenter(Point.fromLngLat(77.23, 28.1231))  
-.setCoordinates(coordinates)  
-.build().enqueueCall(object : Callback<LegacyDistanceResponse>() {  
-fun  onResponse(call: Call<LegacyDistanceResponse>, response: Response<LegacyDistanceResponse>) {  
-Timber.e(Gson().toJson(response.body()))  
-}  
-  
-fun  onFailure(call: Call<LegacyDistanceResponse>, t: Throwable) {  
-t.printStackTrace()
+         ArrayList<Point> coordinates=new ArrayList<>();
 
-}  
-})
+        coordinates.add(Point.fromLngLat(77.25,28.9231));
+
+        new MapmyIndiaDistanceLegacy.Builder()
+          .setCenter(Point.fromLngLat(77.23,28.1231))
+          .setCoordinates(coordinates)
+          .build()
+          .enqueueCall(new Callback<LegacyDistanceResponse>() {
+            @Override
+            public  void  onResponse(@NonNull Call<LegacyDistanceResponse> call,
+                                     @NonNull Response<LegacyDistanceResponse> response) {
+                Timber.e(new Gson().toJson(response.body()));
+            }
+
+            @Override
+            public  void  onFailure(@NonNull Call<LegacyDistanceResponse> call,
+                                    @NonNull Throwable t) {
+                t.printStackTrace(); }
+        });
 ```
 ## Request Parameters
 1.  `Center` (Point): Inserts the specified position at the beginning of the coordinates list. If you've set other coordinates previously with setCoordinates() those elements are kept and their index will be moved up by one (the coordinates are moved to the right).    
