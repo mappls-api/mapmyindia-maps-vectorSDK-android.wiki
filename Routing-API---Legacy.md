@@ -5,7 +5,7 @@ This will help to calculate driving routes between specified locations including
 Class used for Routing is MapmyIndiaDirectionsLegacy. This class contains the static class Builder. Create the object of the MapmyIndiaDirectionLegacy.Builder class, which contains the method setOrigin() takes the origin point and the method setDestination() takes the destination point.
 
 #### Java
-```json
+```java
 ArrayList<Point> coordinates=new ArrayList<>();
 
 coordinates.add(Point.fromLngLat(80.502113, 8.916787));
@@ -28,7 +28,7 @@ coordinates.add(Point.fromLngLat(28.5505073, 77.2689367));
 });
 ```
 #### Kotlin
-```json
+```kotlin
 val coordinates : ArrayList1<Point> = ArrayList1()
 coordinates.add(Point.fromLngLat(80.502113, 8.916787))
 coordinates.add(Point.fromLngLat(28.5505073, 77.2689367))
