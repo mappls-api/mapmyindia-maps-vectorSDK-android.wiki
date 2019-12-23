@@ -6,7 +6,7 @@ Routing and displaying driving directions on map, including instructions for nav
 Class used for Routing is MapmyIndiaDirections. This class contains the static class Builder. Create the object of the MapmyIndiaDirections.Builder class, which contains the method origin() takes the origin point and the method destination() takes the destination point.
 
 #### Java
-```json
+```java
 new MapmyIndiaDirections.Builder()  
 .origin(Point.fromLngLat(77f,28f))  
 .destination(Point.fromLngLat(77.23,28.1231))
@@ -28,7 +28,7 @@ t.printStackTrace();
 });
 ```
 #### Kotlin
-```json
+```kotlin
 MapmyIndiaDirections.builder()  
 .origin(Point.fromLngLat(77.0,28.0))  
 .destination(Point.fromLngLat(77.23,28.1231))  
