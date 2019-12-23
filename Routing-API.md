@@ -7,46 +7,47 @@ Class used for Routing is MapmyIndiaDirections. This class contains the static c
 
 #### Java
 ```java
-new MapmyIndiaDirections.Builder()  
-.origin(Point.fromLngLat(77f,28f))  
-.destination(Point.fromLngLat(77.23,28.1231))
+ MapmyIndiaDirections.builder()
+          .origin(Point.fromLngLat(77f,28f))
+          .destination(Point.fromLngLat(77.23,28.1231))
+          .profile(DirectionsCriteria.PROFILE_DRIVING)
+          .resource(DirectionsCriteria.RESOURCE_ROUTE)
+          .steps(true)
+          .build()
+          .enqueueCall(new Callback<DirectionsResponse>() {
+              @Override
+              public  void  onResponse(@NonNull Call<DirectionsResponse> call,
+                                       @NonNull Response<DirectionsResponse> response) {
+                  Timber.e(new Gson().toJson(response.body()));
+              }
 
-.profile(DirectionsCriteria.PROFILE_DRIVING)
-
-.steps(true)
-
-.build().enqueueCall(new Callback<DirectionsResponse>() {  
-@Override  
-public  void  onResponse(Call<DirectionsResponse> call, Response<DirectionsResponse> response) {  
-Timber.e(new Gson().toJson(response.body()));  
-}  
-  
-@Override  
-public  void  onFailure(Call<DirectionsResponse> call, Throwable t) {  
-t.printStackTrace();  
-}  
-});
+              @Override
+              public  void  onFailure(@NonNull Call<DirectionsResponse> call,
+                                      @NonNull Throwable t) {
+                  t.printStackTrace();
+              }
+          });
 ```
 #### Kotlin
 ```kotlin
-MapmyIndiaDirections.builder()  
-.origin(Point.fromLngLat(77.0,28.0))  
-.destination(Point.fromLngLat(77.23,28.1231))  
-.profile(DirectionsCriteria.PROFILE_DRIVING)  
-.steps(true)  
-.build().enqueueCall(object : Callback<DirectionsResponse> {  
-  
-override  fun  onResponse(call: Call<DirectionsResponse>, response: Response<DirectionsResponse>) {  
-Timber.e(Gson().toJson(response.body()))  
-  
-}  
-  
-override  fun  onFailure(call: Call<DirectionsResponse>, t: Throwable) {  
-t.printStackTrace()  
-  
-}  
-  
-})
+MapmyIndiaDirections.builder()
+                .origin(Point.fromLngLat(77.0, 28.0))
+                .destination(Point.fromLngLat(77.23, 28.1231))
+                .profile(DirectionsCriteria.PROFILE_DRIVING)
+                .resource(DirectionsCriteria.RESOURCE_ROUTE)
+                .steps(true)
+                .build()
+                .enqueueCall(object : Callback<DirectionsResponse> {
+                    override fun onResponse(call: Call<DirectionsResponse>,
+                                            response: Response<DirectionsResponse>) {
+                        Timber.e(Gson().toJson(response.body()))
+                    }
+
+                    override fun onFailure(call: Call<DirectionsResponse>,
+                                           t: Throwable) {
+                        t.printStackTrace()
+                    }
+                })
 ```
 ## Request Parameters
 1.  Origin (Point):    
