@@ -7,38 +7,42 @@ Class used for auto suggest search is MapmyIndiaAutosuggest. This class contains
 
 #### Java
 ```java
-new MapmyIndiaAutosuggest.Builder<>()  
-.setLocation(28,77)  
-.setQuery("mmi000").build().enqueueCall(new Callback<AutoSuggestAtlasResponse>() {  
-@Override  
-public  void  onResponse(Call<AutoSuggestAtlasResponse> call, Response<AutoSuggestAtlasResponse> response) {  
-Timber.e(new Gson().toJson(response.body()));  
-}  
-  
-  @Override  
-public  void  onFailure(Call<AutoSuggestAtlasResponse> call, Throwable t) {  
-t.printStackTrace();  
-}  
-});
+new MapmyIndiaAutoSuggest.Builder<>()
+          .setLocation(28, 77)
+          .setQuery("mmi000")
+          .build()
+          .enqueueCall(new Callback<AutoSuggestAtlasResponse>() {
+              @Override
+              public void onResponse(@NonNull Call<AutoSuggestAtlasResponse> call, 
+                                     @NonNull Response<AutoSuggestAtlasResponse> response) {
+                  Timber.e(new Gson().toJson(response.body()));
+              }
+
+              @Override
+              public void onFailure(@NonNull Call<AutoSuggestAtlasResponse> call, 
+                                    @NonNull Throwable t) {
+                  t.printStackTrace();
+              }
+          });
 ```
 
 #### Kotlin
 ```kotlin
-MapmyIndiaAutosuggest.Builder<MapmyIndiaAutosuggest.Builder<*>>()  
-.setLocation(28,77)  
-.setQuery("mmi000").  
-.build()  
-.enqueueCall(object : Callback<AutoSuggestAtlasResponse> {  
-override  fun  onResponse(call: Call<AutoSuggestAtlasResponse>, response: Response<AutoSuggestAtlasResponse>) {
+MapmyIndiaAutoSuggest.Builder<MapmyIndiaAutoSuggest.Builder<*>>()
+                .setLocation(28.0, 77.0)
+                .setQuery("mmi000")
+                .build()
+                .enqueueCall(object : Callback<AutoSuggestAtlasResponse> {
+                    override fun onResponse(call: Call<AutoSuggestAtlasResponse>,
+                                            response: Response<AutoSuggestAtlasResponse>) {
+                        Timber.e(Gson().toJson(response.body()))
+                    }
 
-Timber.e(Gson().toJson(response.body()))  
-}  
-  
-override  fun  onFailure(call: Call<AutoSuggestAtlasResponse>, t: Throwable) {  
-t.printStackTrace()
-
-}
-})
+                    override fun onFailure(call: Call<AutoSuggestAtlasResponse>,
+                                           t: Throwable) {
+                        t.printStackTrace()
+                    }
+                })
 ```
 ## Request Parameters
 ##### Please Note: The Restricted parameters are also optional.
