@@ -7,52 +7,59 @@ Class used for Driving Distance is MapmyIndiaDistanceMatrix. This class contains
 
 #### Java
 ```java
-  ArrayList<Point> coordinates=new ArrayList<>();  
-  
-coordinates.add(Point.fromLngLat(80.502113, 8.916787));
+  ArrayList<Point> coordinates=new ArrayList<>();
 
-coordinates.add(Point.fromLngLat(28.5505073, 77.2689367));  
-  
-MapmyIndiaDirectionsMatrix.builder()  
-.clientAppName("APP")  
-.profile(DirectionsCriteria.PROFILE_DISTANCE_TRAFFIC)  
-.coordinates(coordinates)  
-.build().enqueueCall(new Callback<DistanceResponse>() {  
-@Override  
-public void onResponse(Call<DistanceResponse> call, Response<DistanceResponse> response) {  
-Timber.e(new Gson().toJson(response.body()));  
-}  
-  
-@Override  
-public void onFailure(Call<DistanceResponse> call, Throwable t) {  
-t.printStackTrace();
+        coordinates.add(Point.fromLngLat(80.502113, 8.916787));
 
-}  
-});  
+        coordinates.add(Point.fromLngLat(28.5505073, 77.2689367));
+
+        MapmyIndiaDistanceMatrix.builder()
+          .clientAppName("APP")
+          .profile(DirectionsCriteria.PROFILE_DRIVING)
+          .resource(DirectionsCriteria.RESOURCE_DISTANCE)
+          .coordinates(coordinates)
+          .build()
+          .enqueueCall(new Callback<DistanceResponse>() {
+            @Override
+            public void onResponse(@NonNull Call<DistanceResponse> call,
+                                   @NonNull Response<DistanceResponse> response) {
+                Timber.e(new Gson().toJson(response.body()));
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<DistanceResponse> call,
+                                  @NonNull Throwable t) {
+                t.printStackTrace();
+
+            }
+        });
 ```
 #### Kotlin
 ```kotlin
-val coordinates : ArrayList1<Point> = ArrayList1()  
-coordinates.add(Point.fromLngLat(80.502113, 8.916787))  
-coordinates.add(Point.fromLngLat(28.5505073, 77.2689367))  
-  
-MapmyIndiaDirectionsMatrix.builder()  
-.clientAppName("APP")  
-.profile(DirectionsCriteria.PROFILE_DISTANCE_TRAFFIC)  
-.coordinates(coordinates)  
-.build().enqueueCall(object : Callback<DistanceResponse> {  
-override  fun  onResponse(call: Call<DistanceResponse>, response: Response<DistanceResponse>) {  
-Timber.e(Gson().toJson(response.body()))  
+        val coordinates = ArrayList<Point>()
 
-}  
-  
-override  fun  onFailure(call: Call<DistanceResponse>, t: Throwable) {  
-t.printStackTrace()
+        coordinates.add(Point.fromLngLat(80.502113, 8.916787))
 
-  
-}  
-  
-})
+        coordinates.add(Point.fromLngLat(28.5505073, 77.2689367))
+
+        MapmyIndiaDistanceMatrix.builder()
+                .clientAppName("APP")
+                .profile(DirectionsCriteria.PROFILE_DRIVING)
+                .resource(DirectionsCriteria.RESOURCE_DISTANCE)
+                .coordinates(coordinates)
+                .build()
+                .enqueueCall(object : Callback<DistanceResponse> {
+                    override fun onResponse(call: Call<DistanceResponse>,
+                                            response: Response<DistanceResponse>) {
+                        Timber.e(Gson().toJson(response.body()))
+                    }
+
+                    override fun onFailure(call: Call<DistanceResponse>,
+                                           t: Throwable) {
+                        t.printStackTrace()
+
+                    }
+                })
 ```
 ## Request Parameters
 1.  `Coordinates`(List<Point>): A List full of {@link Point}s which define the points to perform the matrix first location being center location.    
