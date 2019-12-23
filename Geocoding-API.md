@@ -7,7 +7,7 @@ The Geocoding API converts real addresses into these geographic coordinates (lat
 Class used for geocoding is MapmyIndiaGeoCoding. This class contains the static class Builder. Create the object of the MapmyIndiaGeocoding.Builder class, which contains the method setAddress() which takes the address parameter that we want to geocode.
 
 #### Java
-```json
+```java
 new MapmyIndiaGeocoding.Builder()  
 .setAddress("ballia")  
 .setItemCount(10)  
@@ -25,7 +25,7 @@ t.printStackTrace();
 });
 ```
 #### Kotlin
- ```json 
+ ```kotlin 
 MapmyIndiaGeocoding.Builder<MapmyIndiaGeocoding.Builder<*>>()  
 .setAddress("ballia")  
 .setItemCount(10)  
