@@ -6,7 +6,7 @@ The Reverse Geocoding API converts geographical coordinates (latitude/longitude)
 Class used for reverse geocoding is MapmyIndiaReverseGeoCode. This class contains the static class Builder. Create the object of the MapmyIndiaReverseGeoCode.Builder class, which contains the method setLocation() which takes the latitude and longitude parameters that you are going to reverse geocode.
 
 #### Java
-```json
+```java
 **new MapmyIndiaReverseGeoCode.Builder()  
 .setLocation(28,77)  
 .build().enqueueCall(new Callback<PlaceResponse>() {  
@@ -22,7 +22,7 @@ t.printStackTrace();
 });**
 ```
 #### Kotlin
-```json
+```kotlin
 MapmyIndiaReverseGeoCode.Builder<MapmyIndiaReverseGeoCode.Builder<*>>()  
 .setLocation(28,77)  
 .build().enqueueCall(object : Callback<PlaceResponse> {  
