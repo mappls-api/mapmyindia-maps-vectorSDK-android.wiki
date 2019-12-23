@@ -7,36 +7,39 @@ Class used for reverse geocoding is MapmyIndiaReverseGeoCode. This class contain
 
 #### Java
 ```java
-new MapmyIndiaReverseGeoCode.Builder()  
-.setLocation(28,77)  
-.build().enqueueCall(new Callback<PlaceResponse>() {  
-@Override  
-public  void  onResponse(Call<PlaceResponse> call, Response<PlaceResponse> response) {  
-Timber.e(new Gson().toJson(response.body()));  
-}  
-  
-@Override  
-public  void  onFailure(Call<PlaceResponse> call, Throwable t) {  
-t.printStackTrace();  
-}  
-});
+new MapmyIndiaReverseGeoCode.Builder()
+          .setLocation(28,77)
+          .build()
+          .enqueueCall(new Callback<PlaceResponse>() {
+            @Override
+            public  void  onResponse(@NonNull Call<PlaceResponse> call,
+                                     @NonNull Response<PlaceResponse> response) {
+                Timber.e(new Gson().toJson(response.body()));
+            }
+
+            @Override
+            public  void  onFailure(@NonNull Call<PlaceResponse> call,
+                                    @NonNull Throwable t) {
+                t.printStackTrace();
+            }
+        });
 ```
 #### Kotlin
 ```kotlin
-MapmyIndiaReverseGeoCode.Builder<MapmyIndiaReverseGeoCode.Builder<*>>()  
-.setLocation(28,77)  
-.build().enqueueCall(object : Callback<PlaceResponse> {  
-override  fun  onResponse(call: Call<PlaceResponse>, response: Response<PlaceResponse>) {  
-Timber.e(Gson().toJson(response.body()))  
-}  
-  
-override  fun  onFailure(call: Call<PlaceResponse>, t: Throwable) {
+MapmyIndiaReverseGeoCode.Builder<MapmyIndiaReverseGeoCode.Builder<*>>()
+                .setLocation(28.0, 77.0)
+                .build()
+                .enqueueCall(object : Callback<PlaceResponse> {
+                    override fun onResponse(call: Call<PlaceResponse>,
+                                            response: Response<PlaceResponse>) {
+                        Timber.e(Gson().toJson(response.body()))
+                    }
 
-t.printStackTrace()
-
-  
-}  
-})
+                    override fun onFailure(call: Call<PlaceResponse>,
+                                           t: Throwable) {
+                        t.printStackTrace()
+                    }
+                })
 ```
 ## Request Parameters
 1.  `Location` (latitude,longitude): the latitude and longitude of the location for which the address is required.
