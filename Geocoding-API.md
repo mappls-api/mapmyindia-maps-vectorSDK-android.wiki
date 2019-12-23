@@ -8,40 +8,43 @@ Class used for geocoding is MapmyIndiaGeoCoding. This class contains the static 
 
 #### Java
 ```java
-new MapmyIndiaGeocoding.Builder()  
-.setAddress("ballia")  
-.setItemCount(10)  
-.build().enqueueCall(new Callback<PlaceResponse  
->() {  
-@Override  
-public  void  onResponse(Call<PlaceResponse> call, Response<PlaceResponse> response) {  
-//get results by calling response.body().getResults()  
-Timber.e(Gson().toJson(response.body())) }  
-  
-@Override  
-public  void  onFailure(Call<PlaceResponse> call, Throwable t) {  
-t.printStackTrace();  
-}  
-});
+new MapmyIndiaGeoCoding.Builder()
+          .setAddress("ballia")
+          .setItemCount(10)
+          .build()
+          .enqueueCall(new Callback<GeoCodeResponse>() {
+            @Override
+            public  void  onResponse(@NonNull Call<GeoCodeResponse> call,
+                                     @NonNull Response<GeoCodeResponse> response) {
+                //get results by calling response.body().getResults()  
+                Timber.e(new Gson().toJson(response.body()));
+            }
+
+            @Override
+            public  void  onFailure(@NonNull Call<GeoCodeResponse> call,
+                                    @NonNull Throwable t) {
+                t.printStackTrace();
+            }
+        });
 ```
 #### Kotlin
  ```kotlin 
-MapmyIndiaGeocoding.Builder<MapmyIndiaGeocoding.Builder<*>>()  
-.setAddress("ballia")  
-.setItemCount(10)  
-.build().enqueueCall(object : Callback<PlaceResponse> {  
-override  fun  onResponse(call: Call<PlaceResponse>, response: Response<PlaceResponse>) {  
-Timber.e(new Gson().toJson(response.body()))  
-}  
-  
-override  fun  onFailure(call: Call<PlaceResponse>, t: Throwable) {
+MapmyIndiaGeoCoding.Builder<MapmyIndiaGeoCoding.Builder<*>>()
+                .setAddress("ballia")
+                .setItemCount(10)
+                .build()
+                .enqueueCall(object : Callback<GeoCodeResponse> {
+                    override fun onResponse(call: Call<GeoCodeResponse>,
+                                            response: Response<GeoCodeResponse>) {
+                        //get results by calling response.body().getResults()
+                        Timber.e(Gson().toJson(response.body()))
+                    }
 
-t.printStackTrace()
-
-  
-
-}  
-})
+                    override fun onFailure(call: Call<GeoCodeResponse>,
+                                           t: Throwable) {
+                        t.printStackTrace()
+                    }
+                })
 ```
 ## Request Parameters
 1.  address(string) : address to be geocoded e.g. 237 Okhla industrial estate phase 3 new delhi, delhi 110020.
