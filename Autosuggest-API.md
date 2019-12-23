@@ -21,7 +21,7 @@ t.printStackTrace();
 }  
 });
 ```
-```
+
 #### Kotlin
 ```kotlin
 MapmyIndiaAutosuggest.Builder<MapmyIndiaAutosuggest.Builder<*>>()  
