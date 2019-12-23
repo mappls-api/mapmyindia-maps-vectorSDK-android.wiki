@@ -7,36 +7,41 @@ Class used for search nearby places is MapmyIndiaNearby. This class contains the
 
 #### Java
 ```java  
-new MapmyIndiaNearby.Builder()  
-.setKeyword("Parking")  
-.setLocation(28,77)  
-.build()  
-.enqueueCall(new Callback<NearbyAtlasResponse>() {  
-@Override  
-public  void  onResponse(Call<NearbyAtlasResponse> call, Response<NearbyAtlasResponse> response) {  
-Timber.e(new Gson().toJson(response.body()));  
-}  
-  
-@Override  
-public  void  onFailure(Call<NearbyAtlasResponse> call, Throwable t) {  
-t.printStackTrace();  
-}  
-});
+new MapmyIndiaNearby.Builder()
+          .setKeyword("Parking")
+          .setLocation(28,77)
+          .build()
+          .enqueueCall(new Callback<NearbyAtlasResponse>() {
+              @Override
+              public  void  onResponse(@NonNull Call<NearbyAtlasResponse> call,
+                                       @NonNull Response<NearbyAtlasResponse> response) {
+                  Timber.e(new Gson().toJson(response.body()));
+              }
+
+              @Override
+              public  void  onFailure(@NonNull Call<NearbyAtlasResponse> call,
+                                      @NonNull Throwable t) {
+                  t.printStackTrace();
+              }
+          });
 ```
 #### Kotlin
 ```kotlin
-MapmyIndiaNearby.Builder<MapmyIndiaNearby.Builder<*>>()  
-.setLocation(28, 77)  
-.setKeyword("Parking")  
-.build()  
-.enqueueCall(object : Callback<NearbyAtlasResponse> {  
-override  fun  onResponse(call: Call<NearbyAtlasResponse>, response: Response<NearbyAtlasResponse>) {  
-Timber.e(Gson().toJson(response.body()))  
-}  
-  
-override  fun  onFailure(call: Call<NearbyAtlasResponse>, t: Throwable) {
+MapmyIndiaNearby.Builder<MapmyIndiaNearby.Builder<*>>()
+                .setKeyword("Parking")
+                .setLocation(28.0, 77.0)
+                .build()
+                .enqueueCall(object : Callback<NearbyAtlasResponse> {
+                    override fun onResponse(call: Call<NearbyAtlasResponse>,
+                                            response: Response<NearbyAtlasResponse>) {
+                        Timber.e(Gson().toJson(response.body()))
+                    }
 
-t.printStackTrace()
+                    override fun onFailure(call: Call<NearbyAtlasResponse>,
+                                           t: Throwable) {
+                        t.printStackTrace()
+                    }
+                })
 ```
 ## Request Parameters
 ##### Please Note: The Restricted parameters are also optional.
