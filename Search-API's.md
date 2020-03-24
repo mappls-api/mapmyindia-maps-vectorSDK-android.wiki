@@ -1,10 +1,11 @@
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
 The following search services are available as part of the SDK bundled by default –
 
 ## Auto Suggest
 The Autosuggest API helps users to complete queries faster by adding intelligent search capabilities to your web or mobile app. This API returns a list of results as well as suggested queries as the user types in the search field.
-
+#### Java
 ~~~java
 MapmyIndiaAutoSuggest.builder()  
         .query(searchText)  
@@ -20,6 +21,20 @@ MapmyIndiaAutoSuggest.builder()
                 t.printStackTrace();  
             }  
         });
+~~~
+#### Kotlin
+  ~~~kotlin
+MapmyIndiaAutoSuggest.builder()  
+        .query(searchText)  
+        .build()  
+        .enqueueCall(object : Callback<AutoSuggestAtlasResponse> {  
+            override fun onResponse(call: Call<AutoSuggestAtlasResponse>, response: Response<AutoSuggestAtlasResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<AutoSuggestAtlasResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
@@ -97,6 +112,7 @@ MapmyIndiaAutoSuggest.builder()
 
 ## Geocoding
 Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
+#### Java
 ~~~java
 MapmyIndiaGeoCoding.builder()  
         .setAddress("Delhi")  
@@ -112,6 +128,21 @@ MapmyIndiaGeoCoding.builder()
                 t.printStackTrace();  
             }  
         });
+~~~
+
+#### Kotlin
+~~~kotlin
+MapmyIndiaGeoCoding.builder()  
+        .setAddress("Delhi")  
+        .build()  
+        .enqueueCall(object : Callback<GeoCodeResponse> {  
+            override fun onResponse(call: Call<GeoCodeResponse>, response: Response<GeoCodeResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<GeoCodeResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
@@ -182,11 +213,13 @@ MapmyIndiaGeoCoding.builder()
 
 ## Reverse Geocoding
 Reverse Geocoding is a process to give the closest matching address to a provided geographical coordinates (latitude/longitude). MapmyIndia reverse geocoding API provides real addresses along with nearest popular landmark for any such geo-positions on the map.
+
+#### Java
 ~~~java
 MapmyIndiaReverseGeoCode.builder()  
         .setLocation(28, 77)  
         .build()  
-        .enqueueCall(new Callback() {  
+        .enqueueCall(new Callback<PlaceResponse>() {  
             @Override  
             public void onResponse(Call<PlaceResponse> call,Response<PlaceResponse> response) {  
                 //handle response   
@@ -197,6 +230,22 @@ MapmyIndiaReverseGeoCode.builder()
                 t.printStackTrace();  
             }  
         });
+~~~
+
+#### Kotlin
+~~~kotlin
+MapmyIndiaReverseGeoCode.builder()  
+        .setLocation(28.0, 77.0)  
+        .build()  
+        .enqueueCall(object : Callback<PlaceResponse> {  
+  
+            override fun onResponse(call: Call<PlaceResponse>, response: Response<PlaceResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<PlaceResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameters
 1. ``setLocation(latitude, longitude)``: the latitude and longitude of the location for which the address is required.
@@ -250,6 +299,7 @@ MapmyIndiaReverseGeoCode.builder()
 
 ## Nearby Places.
 Nearby Places API, enables you to add discovery and search of nearby POIs by searching for a generic keyword used to describe a category of places or via the unique code assigned to that category.
+#### Java
 ~~~java
 MapmyIndiaNearby.builder()  
         .keyword("Parking")  
@@ -266,6 +316,22 @@ MapmyIndiaNearby.builder()
                 t.printStackTrace();  
             }  
         });
+~~~
+#### Kotlin
+~~~kotlin
+MapmyIndiaNearby.builder()  
+        .keyword("Parking")  
+        .setLocation(28.0, 77.0)  
+        .build()  
+        .enqueueCall(object : Callback<NearbyAtlasResponse> {  
+  
+            override fun onResponse(call: Call<NearbyAtlasResponse>, response: Response<NearbyAtlasResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<NearbyAtlasResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
@@ -323,6 +389,7 @@ MapmyIndiaNearby.builder()
 
 ## eLoc / Place Details
 MapmyIndia eloc is a simple, standardized and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The eLoc API can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code or a place_id.
+#### Java
 ~~~java
 MapmyIndiaELoc.builder()  
         .setELoc("mmi000")  
@@ -338,6 +405,21 @@ MapmyIndiaELoc.builder()
                 t.printStackTrace();  
             }  
         });
+~~~
+#### Kotlin
+~~~kotlin
+MapmyIndiaELoc.builder()  
+        .setELoc("mmi000")  
+        .build()  
+        .enqueueCall(object : Callback<PlaceResponse> {  
+  
+            override fun onResponse(call: Call<PlaceResponse>, response: Response<PlaceResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<PlaceResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
 ~~~
 ### Request Parameter
 #### Mandatory Parameter
