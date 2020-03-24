@@ -40,10 +40,10 @@ MapmyIndiaAutoSuggest.builder()
 #### Mandatory Parameter
  1. ``query(String)`` : e.g. Shoes, Coffee, Versace, Gucci, H&M, Adidas, Starbucks, B130 {POI, House Number, keyword, tag}.
 #### Optional Parameters
- 1.  ``setLocation(latitude, longitude)``: parameter can be set to get maximum number of result items from the API (default: 1).
+ 1.  ``setLocation(latitude, longitude)``: e.g. setLocation(28.454,77.435).
  2. `zoom (double)` : takes the zoom level of the current scope of the map (min: 4, max: 18).
 3. ``tokenizeAddress(boolean)``: provides the different address attributes in a structured object.
-4. 1.  `pod`  (string) = it takes in the place type code which helps in restricting the results to certain chosen type.**Below mentioned are the codes for the pod**
+4. `pod`  (string) = it takes in the place type code which helps in restricting the results to certain chosen type.**Below mentioned are the codes for the pod**
     -   AutoSuggestCriteria.POD_SUB_LOCALITY
     -   AutoSuggestCriteria.POD_LOCALITY
     -   AutoSuggestCriteria.POD_CITY
