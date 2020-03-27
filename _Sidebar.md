@@ -8,3 +8,7 @@
    * [Routes & Navigation API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android-sample-withREST-beta/wiki/Routes-&-Navigation-API's)
      - [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android-sample-withREST-beta/wiki/Routes-&-Navigation-API's#routing-api)
      - [Driving Distance Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android-sample-withREST-beta/wiki/Routes-&-Navigation-API's#driving-distance-matrix-api)
+
+- Place Autocomple Widget
+   * [PlaceAutocompleteFragment](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android-sample-withREST-beta/wiki/Place-Autocomplete-Widget#placeautocompletefragment)
+   * [PlaceAutocompleteActivity](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android-sample-withREST-beta/wiki/Place-Autocomplete-Widget#placeautocompleteactivity)
