@@ -30,13 +30,24 @@ Follow these steps to add the SDK to your project –
 ### Add your API keys to the SDK
 
 _Add your API keys to the SDK (in your application's onCreate() or before using map)_
-~~~java
+#### Java
+```java
 MapmyIndiaAccountManager.getInstance().setRestAPIKey(getRestAPIKey());  
 MapmyIndiaAccountManager.getInstance().setMapSDKKey(getMapSDKKey());  
 MapmyIndiaAccountManager.getInstance().setAtlasGrantType(getAtlasGrantType());  
 MapmyIndiaAccountManager.getInstance().setAtlasClientId(getAtlasClientId());  
-MapmyIndiaAccountManager.getInstance().setAtlasClientSecret(getAtlasClientSecret());
-~~~
+MapmyIndiaAccountManager.getInstance().setAtlasClientSecret(getAtlasClientSecret());  
+MapmyIndia.getInstance(getApplicationContext());
+```
+#### Kotlin
+```kotlin
+MapmyIndiaAccountManager.getInstance().restAPIKey = getRestAPIKey()  
+MapmyIndiaAccountManager.getInstance().mapSDKKey = getMapSDKKey()  
+MapmyIndiaAccountManager.getInstance().atlasGrantType = getAtlasGrantType()  
+MapmyIndiaAccountManager.getInstance().atlasClientId = getAtlasClientId()  
+MapmyIndiaAccountManager.getInstance().atlasClientSecret = getAtlasClientSecret()
+MapmyIndia.getInstance(applicationContext)
+```
 
 ## Add PlaceAutocomplete Widget
 There are two ways to implement `PlaceAutocomplete` widget:
