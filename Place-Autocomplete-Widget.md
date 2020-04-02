@@ -37,7 +37,6 @@ MapmyIndiaAccountManager.getInstance().setMapSDKKey(getMapSDKKey());
 MapmyIndiaAccountManager.getInstance().setAtlasGrantType(getAtlasGrantType());  
 MapmyIndiaAccountManager.getInstance().setAtlasClientId(getAtlasClientId());  
 MapmyIndiaAccountManager.getInstance().setAtlasClientSecret(getAtlasClientSecret());  
-MapmyIndia.getInstance(getApplicationContext());
 ```
 #### Kotlin
 ```kotlin
@@ -46,7 +45,6 @@ MapmyIndiaAccountManager.getInstance().mapSDKKey = getMapSDKKey()
 MapmyIndiaAccountManager.getInstance().atlasGrantType = getAtlasGrantType()  
 MapmyIndiaAccountManager.getInstance().atlasClientId = getAtlasClientId()  
 MapmyIndiaAccountManager.getInstance().atlasClientSecret = getAtlasClientSecret()
-MapmyIndia.getInstance(applicationContext)
 ```
 
 ## Add PlaceAutocomplete Widget
