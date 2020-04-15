@@ -24,7 +24,7 @@ Follow these steps to add the SDK to your project –
 
 - Add below dependency in your app-level build.gradle
 ~~~groovy
-    implementation 'com.mapmyindia.sdk:place-widget:1.0.0'
+    implementation 'com.mapmyindia.sdk:place-widget:1.0.1'
 ~~~
 
 ### Add your API keys to the SDK
