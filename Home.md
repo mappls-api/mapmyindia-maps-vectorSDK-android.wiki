@@ -2,7 +2,7 @@
 
 # MapmyIndia Vector Maps Sample App (with SDK - Native) for Android
 
-**Welcome to the mapmyindia-maps-vectorSDK-android-sample-withREST-beta wiki!**
+**Welcome to the mapmyindia-maps-vectorSDK-android wiki!**
 
 In this section you will find documentation for 
 - REST APIs module is a custom module for developers to consume our RESTful APIs within their applications, easily, and without having to develop such functionality from scratch.
