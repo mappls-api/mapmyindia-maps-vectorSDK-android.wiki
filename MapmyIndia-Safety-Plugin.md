@@ -1,7 +1,6 @@
-# MapmyIndia Safety Plugin
  MapmyIndia Safety Plugin will alert a user who is in or near to a containment zone. If the app is running, a callback method will be called to get the containment zone information. Safety plugin will push a local notification when the user goes near to the containment zone or in a containment zone, which can be seen from the notification panel.
 
-A few extra step you have to follow in order to integrate MapmyIndia Safety Plugin in your appliation.
+A few extra step you have to follow in order to integrate MapmyIndia Safety Plugin in your application.
 
 ## Steps to Integrate SDK in an application.
 
