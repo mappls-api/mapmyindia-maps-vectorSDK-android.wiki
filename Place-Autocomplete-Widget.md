@@ -1,51 +1,10 @@
 
+
 ﻿![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 
 # Place Autocomplete Widget
 
-
-## Setup your project
-
-Follow these steps to add the SDK to your project –
-
--   Create a new project in Android Studio
-- Add MapmyIndia repository in your project level build.gradle
-~~~groovy
- allprojects {  
-    repositories {  
-    
-        maven {  
-            url 'https://maven.mapmyindia.com/repository/mapmyindia/' 
-        }  
-    }  
-}
-~~~
-
-- Add below dependency in your app-level build.gradle
-~~~groovy
-    implementation 'com.mapmyindia.sdk:place-widget:1.0.1'
-~~~
-
-### Add your API keys to the SDK
-
-_Add your API keys to the SDK (in your application's onCreate() or before using map)_
-#### Java
-```java
-MapmyIndiaAccountManager.getInstance().setRestAPIKey(getRestAPIKey());  
-MapmyIndiaAccountManager.getInstance().setMapSDKKey(getMapSDKKey());  
-MapmyIndiaAccountManager.getInstance().setAtlasGrantType(getAtlasGrantType());  
-MapmyIndiaAccountManager.getInstance().setAtlasClientId(getAtlasClientId());  
-MapmyIndiaAccountManager.getInstance().setAtlasClientSecret(getAtlasClientSecret());  
-```
-#### Kotlin
-```kotlin
-MapmyIndiaAccountManager.getInstance().restAPIKey = getRestAPIKey()  
-MapmyIndiaAccountManager.getInstance().mapSDKKey = getMapSDKKey()  
-MapmyIndiaAccountManager.getInstance().atlasGrantType = getAtlasGrantType()  
-MapmyIndiaAccountManager.getInstance().atlasClientId = getAtlasClientId()  
-MapmyIndiaAccountManager.getInstance().atlasClientSecret = getAtlasClientSecret()
-```
 
 ## Add PlaceAutocomplete Widget
 There are two ways to implement `PlaceAutocomplete` widget:
