@@ -8,7 +8,7 @@ A few extra step you have to follow in order to integrate MapmyIndia Safety Plug
 
 
 ## 1. ​ Add following lines to your application build.gradle:
-```
+``` groovy
 dependencies {
 classpath ​'com.google.gms:google-services:4.3.3'
 }
@@ -37,7 +37,7 @@ MapmyIndiaSafetyPlugin
 ```
 
 #### Kotlin
-~~~kotlin
+```kotlin
  MapmyIndiaSafetyPlugin.getInstance().initialize(object : IAuthListener {  
       override fun onSuccess() {  
             // After successful authentication onSuccess() will be called.    
@@ -50,7 +50,7 @@ MapmyIndiaSafetyPlugin
            // errorDescription gives a message for a particular error
     }  
 })
-~~~
+```
 ## 3. Start plugin
 
 #### Java
@@ -81,10 +81,10 @@ MapmyIndiaSafetyPlugin
 ```
 
 #### Kotlin
-~~~kotlin
+```kotlin
 MapmyIndiaSafetyPlugin.getInstance().startSafetyPlugin(object : ISafetyListener {  
     override fun onResult(zoneInfo: ContainmentZoneInfo) {  
-        startStopSafetyPlugin!!.setText(if (!MapmyIndiaSafetyPlugin.getInstance().isRunning) R.string.txt_start_safety_plugin else R.string.txt_stop_safety_plugin)  
+   
         //zoneInfo.isInsideContainmentZone --True if user stays inside the containment zone else false.  
         //zoneInfo.distanceToNearestZone --Distance in meters to the nearest containment zone.    
         // zoneInfo.mapLink --Map link for containment zone.  
@@ -96,7 +96,7 @@ MapmyIndiaSafetyPlugin.getInstance().startSafetyPlugin(object : ISafetyListener 
         Timber.e("OnError:" + reason + "errorIdentifier:- " + errorIdentifier)  
     }  
 })
-~~~
+```
 ## 4. Stop Safety plugin
 
 #### Java
@@ -105,9 +105,9 @@ MapmyIndiaSafetyPlugin.getInstance().stopSafetyPlugin();
 ```
 
 #### Kotlin
-~~~kotlin
+```kotlin
 MapmyIndiaSafetyPlugin.getInstance().stopSafetyPlugin()
-~~~
+```
 ## 5. Get Current Location Safety
 
 #### Java
@@ -139,7 +139,7 @@ MapmyIndiaSafetyPlugin
 ```
 
 #### Kotlin
-~~~kotlin
+```kotlin
 MapmyIndiaSafetyPlugin.getInstance().getCurrentLocationSafety(object : ISafetyListener {  
     override fun onResult(zoneInfo: ContainmentZoneInfo) {  
             // onResult will return a ContainmentZoneInfo object.  
@@ -158,7 +158,7 @@ MapmyIndiaSafetyPlugin.getInstance().getCurrentLocationSafety(object : ISafetyLi
        // error description gives a message for a particular error.    
     }  
 })
-~~~
+```
 ## ContainmentZoneInfo ​Result Parameters:-
 
 - `isInsideContainmentZone (boolean)`​ - True if user stays inside the containment zone else false.
