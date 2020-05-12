@@ -10,14 +10,14 @@ A few extra step you have to follow in order to integrate MapmyIndia Safety Plug
 ## 1. ​ Add following lines to your application build.gradle:
 ``` groovy
 dependencies {
-classpath ​'com.google.gms:google-services:4.3.3'
+    classpath ​'com.google.gms:google-services:4.3.3'
 }
 ```
 
 ## 2. Initialize plugin
 
 #### Java
-```java
+``` java
 MapmyIndiaSafetyPlugin  
         .getInstance()  
         .initialize(new IAuthListener() {  
