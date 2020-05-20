@@ -15,7 +15,8 @@ MapmyIndiaDirections.builder()
         .resource(DirectionsCriteria.RESOURCE_ROUTE_ETA)  
         .profile(DirectionsCriteria.PROFILE_DRIVING)  
         .overview(DirectionsCriteria.OVERVIEW_FULL)  
-        .destination(endPointLocal)  
+        .destination(endPointLocal)
+        .build()  
         .enqueueCall(new Callback<DirectionsResponse>() {  
             @Override  
             public void onResponse(Call<DirectionsResponse> call, Response<DirectionsResponse> response) {  
