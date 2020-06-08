@@ -1,3 +1,12 @@
+- [Map UI Settings](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings)
+   * [Compass Settings](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#compass-settings)
+   * [Enable/Disable Zoom on double tap](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enabledisable-zoom-of-map-on-double-tap)
+   * [Logo Settings](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#logo-settings)
+   * [Enable/Disable Map Rotation Gessture](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enable-disable-map-rotation-gesture)
+   * [Enable/Disable Map Scrolling Gesture](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enabledisable-map-scrolling-gesture)
+   * [Enable/Disable Map Tilt Gesture](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enable-disable-map-tilt-gesture)
+   * [Show Zoom Control button](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#show-zoom-control-button)
+   * [Enable/Disable Zoom Gestures](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enabledisable-zoom-gesture)
 - REST API Kit
    * [Search API's](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's)
       - [Auto Suggest](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#auto-suggest)
