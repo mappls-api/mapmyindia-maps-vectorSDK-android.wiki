@@ -23,3 +23,4 @@
    * [PlaceAutocompleteActivity](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Place-Autocomplete-Widget#placeautocompleteactivity)
 - [MapmyIndia Safety Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Safety-Plugin)
 - [MapmyIndia Interactive Layer](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Interactive-Layer-Plugin#mapmyindia-interactive-layer-plugin)
+- [MapmyIndia GeoFence View](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-GeoFence-View)
