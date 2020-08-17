@@ -1,4 +1,5 @@
 
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
 The following search services are available as part of the SDK bundled by default –
@@ -23,6 +24,7 @@ MapmyIndiaAutoSuggest.builder()
         });
 ~~~
 #### Kotlin
+  
   ~~~kotlin
 MapmyIndiaAutoSuggest.builder()  
         .query(searchText)  
@@ -36,6 +38,7 @@ MapmyIndiaAutoSuggest.builder()
             }  
         })
 ~~~
+
 ### Request Parameters
 #### Mandatory Parameter
  1. ``query(String)`` : e.g. Shoes, Coffee, Versace, Gucci, H&M, Adidas, Starbucks, B130 {POI, House Number, keyword, tag}.
@@ -346,6 +349,8 @@ MapmyIndiaNearby.builder()
 2. ``page (integer)``: provides number of the page to provide results from.
 3. ``radius(integer)``: provides the range of distance to search over(default: 1000, min: 500, max: 10000)
 4.  ``bounds (x1,y1;x2,y2)``: Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the lat lng of.
+5. ``userName(String)``: Use to set the user name
+6. ``richData(Boolean)``: rich data related to poi
 
 ### Response Code (as HTTP response code)
 #### Success:
@@ -385,7 +390,11 @@ MapmyIndiaNearby.builder()
 11.  ``orderIndex`` (integer): the order where this result should be placed
 12.  ``placeAddress`` (string): Address of the location.
 13.  ``placeName`` (string): Name of the location.
-14.  ``type`` (string): Type of location POI or Country or City.
+14. ``city``(string): City of the location
+15. ``state``(string): State of the location
+16. ``pincode``(string): Pincode of the location
+17. ``richInfo``(Map):  To show advance information of location
+18.  ``type`` (string): Type of location POI or Country or City.
 
 ## eLoc / Place Details
 MapmyIndia eloc is a simple, standardized and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The eLoc API can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code or a place_id.
@@ -465,7 +474,7 @@ code for any location. (e.g. mmi000).
 12.  ``state``(string): The name of the state in which the location exists.
 13.  ``pincode`` (string): The pin code of the location area.
 14.  ``latitude`` (double): The latitude of the location.
-15.   ``longitude`` (double): The longitude of the location.
+15.  ``longitude`` (double): The longitude of the location.
 16.  ``placeId`` (string): The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location. For more information on eLoc, click [here](http://www.mapmyindia.com/eloc/).
 17.   ``type ``(string): defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE)
 
