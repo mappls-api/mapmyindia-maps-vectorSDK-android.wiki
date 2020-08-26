@@ -14,6 +14,7 @@
       - [Reverse Geocoding](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#reverse-geocoding)
       - [Nearby Places](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#nearby-places)
       - [eLoc / Place Details](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#eloc--place-details)
+      - [POI Along the Route](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#poi-along-the-route)
    * [Routes & Navigation API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Routes-&-Navigation-API's)
      - [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Routes-&-Navigation-API's#routing-api)
      - [Driving Distance Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Routes-&-Navigation-API's#driving-distance-matrix-api)
