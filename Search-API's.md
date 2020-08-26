@@ -1,5 +1,6 @@
 
 
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
 The following search services are available as part of the SDK bundled by default –
@@ -477,6 +478,107 @@ code for any location. (e.g. mmi000).
 15.  ``longitude`` (double): The longitude of the location.
 16.  ``placeId`` (string): The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location. For more information on eLoc, click [here](http://www.mapmyindia.com/eloc/).
 17.   ``type ``(string): defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE)
+
+## POI Along the Route
+With POI Along the Route API user will be able to get the details of POIs of a particular category along his set route. The main focus of this API is to provide convenience to the user and help him in locating the place of his interest on his set route.
+
+#### Java
+~~~java
+MapmyIndiaPOIAlongRoute.builder()  
+        .category(catCode)  
+        .path(path)  
+        .build().enqueueCall(new Callback<POIAlongRouteResponse>() {  
+            @Override  
+            public void onResponse(Call<POIAlongRouteResponse> call, Response<POIAlongRouteResponse> response) {  
+                //handle response
+            }  
+  
+            @Override  
+            public void onFailure(Call<POIAlongRouteResponse> call, Throwable t) {  
+               t.printStackTrace();
+            }  
+        });
+~~~
+#### Kotlin
+~~~kotlin
+MapmyIndiaPOIAlongRoute.builder()  
+        .category(catCode)  
+        .path(path)  
+        .build()  
+        .enqueueCall(object : Callback<POIAlongRouteResponse> {  
+  
+            override fun onResponse(call: Call<POIAlongRouteResponse>, response: Response<POIAlongRouteResponse>) {  
+                //handle response  
+            }  
+            override fun onFailure(call: Call<POIAlongRouteResponse>, t: Throwable) {  
+                t.printStackTrace()  
+            }  
+        })
+~~~
+### Request Parameter
+#### Mandatory Parameters
+1. ``category(String)``: The POI category code to be searched. Only one category input supported.
+2. ``path(String)``: This parameter takes the encoded route along which POIs to be searched.
+
+#### Optional Parameters
+1. ``buffer(Integer)``:  Buffer of the road. Minimum value is `25`, maximum is `1000` and default is `25`.
+2. ``geometries(String)``: Type of geometry encoding.**Below are the available geometries:**
+	- POICriteria.GEOMETRY_POLYLINE5
+	- POICriteria.GEOMETRY_POLYLINE6 **(Default)**
+	- POICriteria.GEOMETRY_BASE64
+3. ``page(Integer)``: Used for pagination. By default, a request returns maximum `10` results and to get the next `10` or so on pass the page value accordingly. Default is 1.
+4. ``sort(Boolean)``: Gets the sorted POIs along route.
+
+### Response Codes( as HTTP response code)
+
+#### Success
+
+1.  200: To denote a successful API call.
+2.  204: To denote the API was a success but no results were found.
+
+#### Client-Side Issues
+
+3.  400: Bad Request, User made an error while creating a valid request.
+4.  401: Unauthorized, Developer’s key is not allowed to send a request with restricted parameters.
+5.  403: Forbidden, Developer’s key has hit its daily/hourly limit. Server-Side Issues:
+6.  500: Internal Server Error, the request caused an error in our systems.
+7.  503: Service Unavailable, during our maintenance break or server down-times.
+
+### Response Message (as HTTP response message)
+
+1.  200: Success.
+2.  204: No matches we’re found for the provided query.
+3.  400: Something’s just not right with the request.
+4.  401: Access Denied.
+5.  403: Services for this key has been suspended due to daily/hourly transactions limit.
+6.  500: Something went wrong.
+7.  503: Maintenance Break.
+
+### Response Parameters
+1. ``suggestedPOIs``(List <``SuggestedPOI``>):  List of Suggested POI location
+
+#### Suggested POI Response parameters
+1. ``distance``(Integer): distance of the POI.  
+2. ``placeId``(String): eLoc of the POI.  
+3. ``poi``(String): Name of the POI.
+4. ``subSubLocality``(String): Sub sub locality of the POI.
+5. ``subLocality``(String): Sub locality of the POI.
+6. ``locality``(String): Locality of the POI. 
+7. ``city``(String): City of the POI. 
+8. ``subDistrict``(String): Sub district of the POI.
+9.  ``district``(String): District of the POI. 
+10. ``state``(String): State of the POI. 
+11. ``popularName``(String): Popular name of the POI.
+12. ``address``(String): Address of the POI.
+13. ``telNo``(String): Telephone number of the POI.
+14. ``email``(String): Email of the POI.
+15. ``website``(String): Website of the POI.
+16. ``longitude``(Double): Longitude of the POI.
+17. ``latitude``(Double): Latitude of the POI.
+18. ``eLng``(Double): Entry longitude of the POI.
+19. ``eLat``(Double): Entry latitude of the POI.
+20. ``brandCode``(String): Brand id of the POI.
+
 
 For any queries and support, please contact: 
 
