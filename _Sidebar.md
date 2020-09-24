@@ -27,3 +27,4 @@
 - [MapmyIndia GeoFence View](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-GeoFence-View)
 - [MapmyIndia Safety Strip](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Safety-Strip)
 - [MapmyIndia Place Picker](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Place-Picker)
+- [MapmyIndia Scalebar Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Scalebar-Plugin)
