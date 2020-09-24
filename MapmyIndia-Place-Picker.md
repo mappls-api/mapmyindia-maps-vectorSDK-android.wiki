@@ -1,5 +1,5 @@
 
-# Place Picker Widget
+# MapmyIndia Place Picker Widget
 
 ##  Introduction
 MapmyIndia Place Picker Plugin can be used to choose a specific location.
