@@ -1,4 +1,6 @@
 
+![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
+
 # MapmyIndia Place Picker Widget
 
 ##  Introduction
