@@ -74,8 +74,6 @@ to search for routes considering live traffic; Applicable for India only “regi
     - DirectionsCriteria.EXCLUDE_FERRY
     - DirectionsCriteria.EXCLUDE_MOTORWAY
     - DirectionsCriteria.EXCLUDE_TOLL
-    - DirectionsCriteria.EXCLUDE_TUNNEL
-    - DirectionsCriteria.EXCLUDE_RESTRICTED
 6. ``addWaypoint(Point)``: pass single waypoint at a time
 7. ``alternatives(Boolean)``: Search for alternative routes.
 8. ``radiuses(double...)``: Limits the search to given radius in meters. For all way-points including start and end points.
