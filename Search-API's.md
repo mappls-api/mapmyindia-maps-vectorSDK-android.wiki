@@ -541,7 +541,7 @@ PlaceDetailResponse.builder()
 ~~~
 ### Request Parameter
 #### Mandatory Parameter
-1. `setEloc(String)`: the id or eLoc of the place whose details are required. The 6-digit alphanumeric  
+1. `eLoc(String)`: the id or eLoc of the place whose details are required. The 6-digit alphanumeric  
 code for any location. (e.g. mmi000).
 
 ### Response Code (as HTTP response code)
@@ -566,26 +566,35 @@ code for any location. (e.g. mmi000).
 7.  503: Maintenance Break.
 
 
-### Response Parameter
-1. `places`(List`<Place>`): List of nearby places
-#### Place result parameter
-1.   `houseNumber` (string): The house number of the location.
-2.   `houseName` (string): The name of the location.
-3.   `poi` (string): The name of the POI if the location is a place of interest (POI).
-4.    `street` (string): The name of the street of the location.
-5.   `subSubLocality` (string): The name of the sub-sub-locality where the location exists.
-6.   `subLocality` (string): The name of the sub-locality where the location exists.
-7.   `locality` (string): The name of the locality where the location exists.
-8.   `village` (string): The name of the village if the location exists in a village.
-9.   `district` (string): The name of the district in which the location exists.
-10.  ``subDistrict`` (string): The name of the sub-district in which the location exists.
-11.  ``city`` (string): The name of the city in which the location exists.
-12.  ``state``(string): The name of the state in which the location exists.
-13.  ``pincode`` (string): The pin code of the location area.
-14.  ``latitude`` (double): The latitude of the location.
-15.  ``longitude`` (double): The longitude of the location.
-16.  ``placeId`` (string): The eLoc or placeId assigned for a place in map database. An eLoc is the digital identity for an address or business to identify its unique location. For more information on eLoc, click [here](http://www.mapmyindia.com/eloc/).
-17.   ``type ``(string): defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI, STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE, SUBSUBLOCALITY, PINCODE)
+### Place result parameter
+
+1. `Eloc` (string) : 6 characters alphanumeric unique identifier
+2. `placeName` (string) : Name of the place
+3. `address` (string) : address of the place
+4. `type`: defines the type of location matched (HOUSE_NUMBER, HOUSE_NAME, POI,
+STREET, SUB_LOCALITY, LOCALITY, VILLAGE, DISTRICT, SUB_DISTRICT, CITY, STATE,
+SUBSUBLOCALITY, PINCODE)
+5. `houseNumber` (string): The house number of the location.
+6. `houseName` (string): The name of the location.
+7. `poi` (string): The name of the POI if the location is a place of interest (POI).
+8. `street` (string): The name of the street of the location.
+9. `subSubLocality` (string): The name of the sub-sub-locality where the location exists.
+10. `subLocality` (string): The name of the sub-locality where the location exists.
+11. `locality` (string): The name of the locality where the location exists.
+12. `village` (string): The name of the village if the location exists in a village.
+13. `district` (string): The name of the district in which the location exists.
+14. `subDistrict` (string): The name of the sub-district in which the location exists.
+15. `city` (string): The name of the city in which the location exists.
+16. `state` (string): The name of the state in which the location exists.
+17. `pincode` (string): The pin code of the location area.
+18. `latitude` (double): The latitude of the location.
+19. `longitude` (double): The longitude of the location.
+20. keyinfo (object)
+    1. Contact Details
+        1. Email (string)
+        2. Mobile (string)
+        3. Telephone (string)
+        4. Website (string)
 
 
 ## POI Along the Route
