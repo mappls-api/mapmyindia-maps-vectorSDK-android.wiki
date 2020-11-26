@@ -13,7 +13,7 @@
       - [Geocoding](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#geocoding)
       - [Reverse Geocoding](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#reverse-geocoding)
       - [Nearby Places](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#nearby-places)
-      - [eLoc](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#eloc--place-details)
+      - [eLoc](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#eloc)
       - [Place Detail](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#place-details)
       - [POI Along the Route](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Search-API's#poi-along-the-route)
 
