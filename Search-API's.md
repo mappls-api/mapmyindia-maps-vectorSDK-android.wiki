@@ -352,7 +352,7 @@ MapmyIndiaNearby.builder()
 4.  ``bounds (x1,y1;x2,y2)``: Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the lat lng of.
 5. ``userName(String)``: Use to set the user name
 6. ``richData(Boolean)``: rich data related to poi
-7. `pod`  (string) = it takes in the place type code which helps in restricting the results to certain chosen type.
+7. `pod`  (string) = it takes in the place type code which helps in restricting the results to certain chosen type. Access to this parameter is controlled from the backend. This parameter if provided will override any values provided in `keywords` request param.
  **Below mentioned are the codes for the pod**
     -   NearbyCriteria.POD_SUB_LOCALITY
     -   NearbyCriteria.POD_LOCALITY
@@ -403,7 +403,9 @@ MapmyIndiaNearby.builder()
 16. ``pincode``(string): Pincode of the location
 17. ``richInfo``(Map):  To show advance information of location
 18.  ``type`` (string): Type of location POI or Country or City.
-19.  ``addressTokens``(AddressToken)
+19.  ``hourOfOperation``(string): The hours of operation of the POI in a day.
+20.  ``addressTokens``(AddressToken)
+21. ``pageInfo``(PageInfo)
 ##### AddressToken parameters:
 1. `houseNumber`(String): house number of the location.
 2. `houseName`(String): house name of the location.
@@ -418,6 +420,11 @@ MapmyIndiaNearby.builder()
 11. `city`(String): the city to which the location belongs. (if applicable)
 12. `state`(String): the state to which the location belongs. (if applicable)
 13. `pincode`(String): the PIN code to which the location belongs. (if applicable)
+##### PageInfo parametrs:
+1. ``pageCount``(integer): The number of pages with results.
+2. ``totalHits``(integer): Total number of places in the results.
+3.   `totalPages`  (integer): Total number of pages as per page size and no of results.
+4.   `pageSize`  (integer): The number of results per page.
 
 ## eLoc 
 MapmyIndia eloc is a simple, standardized and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The eLoc API can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code or a place_id.
@@ -509,7 +516,7 @@ code for any location. (e.g. mmi000).
 MapmyIndia Place Details is a simple, standardized and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The eLoc API can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code or a place_id.
 #### Java
 ~~~java
-PlaceDetailResponse.builder()  
+MapmyIndiaPlaceDetail.builder()  
         .eLoc("mmi000")  
         .build()  
         .enqueueCall(new Callback<PlaceDetailResponse>() {  
@@ -526,7 +533,7 @@ PlaceDetailResponse.builder()
 ~~~
 #### Kotlin
 ~~~kotlin
-PlaceDetailResponse.builder()  
+MapmyIndiaPlaceDetail.builder()  
         .eLoc("mmi000")  
         .build()  
         .enqueueCall(object : Callback<PlaceDetailResponse> {  
@@ -595,6 +602,8 @@ SUBSUBLOCALITY, PINCODE)
         2. Mobile (string)
         3. Telephone (string)
         4. Website (string)
+
+**Note: Not all response parameters are available by default. These parameters are restricted and available as per discussed use case. For details, please contact MapmyIndia API support.**
 
 
 ## POI Along the Route
