@@ -1,4 +1,5 @@
 
+
 ﻿![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 
@@ -53,7 +54,9 @@ MapmyIndiaDirections.builder()
 ### Request Parameters
 #### Mandatory Parameter
 1. `origin(Point)`: pass the origin point
+	- origin can also takes eLoc in parameter eg., `origin("17ZUL7")`
 2. `destination(Point)`: pass the destination point
+	- destination can also takes eLoc in parameter eg., `destination("MMI000")`
 #### Optional Parameter
 1. `profile(String)`: **Below are the available profile:**
    - DirectionsCriteria.PROFILE_DRIVING **(Default)**:Meant for car routing
@@ -75,6 +78,7 @@ to search for routes considering live traffic; Applicable for India only “regi
     - DirectionsCriteria.EXCLUDE_MOTORWAY
     - DirectionsCriteria.EXCLUDE_TOLL
 6. ``addWaypoint(Point)``: pass single waypoint at a time
+	- addWapoint also takes eLoc in parameter eg., `addWaypoint("MMI000")`
 7. ``alternatives(Boolean)``: Search for alternative routes.
 8. ``radiuses(double...)``: Limits the search to given radius in meters. For all way-points including start and end points.
 9. ``geometries(String)``: This parameter used to change the route geometry format/density (influences overview and per step).**Below are the available value:**
@@ -191,13 +195,19 @@ MapmyIndiaDistanceMatrix.builder()
 ### Request Parameter
 #### Manadatory  Parameter
 
-1.  `Coordinates(List<Point>)`: A List full of {@link Point}s which define the points to perform the matrix first location being center location.
+1.  `coordinates(List<Point>)`: A List full of {@link Point}s which define the points to perform the matrix.
+2. `coordinate(Point)`: To pass signgle coordinate at a time
+	- coordinate can also takes eLoc eg., `coordinate("MMI000")`
+3. `coordinateList(List<String>)`: To pass the full list of elocs
 #### Optional Parameter
 1.  `profile(String)`  : **Only supports** DirectionsCriteria.PROFILE_DRIVING.
 2. `resource(Strng)`:  **Below are the available value:**
 	- DirectionsCriteria.RESOURCE_DISTANCE **(Default)**: to calculate the route & duration without considering traffic conditions.
 	- DirectionsCriteria.RESOURCE_DISTANCE_ETA: to get the updated duration considering live traffic; Applicable for India only “region=ind” and “rtype=1” is not supported. This is different from distance_matrix_traffic; since this doesn't search for a route considering traffic, it only applies delays to the default route.
 	- DirectionsCriteria.RESOURCE_DISTANCE_TRAFFIC: to search for routes considering live traffic; Applicable for India only “region=ind” and “rtype=1” is not supported
+#### Parameters for Many-To-Many Distance Matrix
+1. `sources(List<Integer>)`: To specify which of the coordinates supplied in the URL are to be treated as _source_ position for many to many distance matrix calculation, indicate that coordinate pair's index. E.g. 0;1 means that 0th and 1st coordinate pairs are source points.
+4. `destinations(List<integer>)`: To specify which of the coordinates supplied in the URL are to be treated as _destination_ position for many to many distance matrix calculation, indicate that coordinate pair's index. E.g. 2;3 means that 2nd and 3rd coordinate pairs are destination points.
 ### Response Code (as HTTP response code)
 #### Success:
 1.  200: To denote a successful API call.
@@ -245,4 +255,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2020. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
+> © Copyright 2021. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
