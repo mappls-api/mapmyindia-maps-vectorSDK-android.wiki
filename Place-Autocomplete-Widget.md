@@ -1,9 +1,48 @@
 
-
 ﻿![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 
 # Place Autocomplete Widget
+
+## Setup your project	
+
+Follow these steps to add the SDK to your project –	
+
+-   Create a new project in Android Studio	
+- Add MapmyIndia repository in your project level build.gradle	
+~~~groovy	
+ allprojects {  	
+    repositories {  	
+    	
+        maven {  	
+            url 'https://maven.mapmyindia.com/repository/mapmyindia/' 	
+        }  	
+    }  	
+}	
+~~~	
+
+- Add below dependency in your app-level build.gradle	
+~~~groovy	
+    implementation 'com.mapmyindia.sdk:place-widget:1.3.0'	
+~~~	
+
+### Add your API keys to the SDK	
+
+_Add your API keys to the SDK (in your application's onCreate() or before using map)_	
+#### Java	
+```java	
+MapmyIndiaAccountManager.getInstance().setRestAPIKey(getRestAPIKey());  	
+MapmyIndiaAccountManager.getInstance().setMapSDKKey(getMapSDKKey());  		
+MapmyIndiaAccountManager.getInstance().setAtlasClientId(getAtlasClientId());  	
+MapmyIndiaAccountManager.getInstance().setAtlasClientSecret(getAtlasClientSecret());  	
+```	
+#### Kotlin	
+```kotlin	
+MapmyIndiaAccountManager.getInstance().restAPIKey = getRestAPIKey()  	
+MapmyIndiaAccountManager.getInstance().mapSDKKey = getMapSDKKey()  		
+MapmyIndiaAccountManager.getInstance().atlasClientId = getAtlasClientId()  	
+MapmyIndiaAccountManager.getInstance().atlasClientSecret = getAtlasClientSecret()	
+```	
 
 
 ## Add PlaceAutocomplete Widget
@@ -60,6 +99,18 @@ You can use `PlaceOptions` to set the properties of the widget:
 - `backgroundColor(int)`: to set the background color of the widget
 - `toolbarColor(int)`: to set the toolbar color of the widget.
 - `hint(String)`: To set the hint on the Search view of the widget.
+- `attributionVerticalAlignment(int)`: To set the vertical alignment for attribution. **Below mentioned are the values:**
+	- PlaceOptions.GRAVITY_LEFT
+	- PlaceOptions.GRAVITY_CENTER
+	- PlaceOptions.GRAVITY_RIGHT
+- `attributionHorizontalAlignment(int)`: To set the horizontal alignment for attribution. **Below mentioned are the values:**
+	- PlaceOptions.GRAVITY_TOP
+	- PlaceOptions.GRAVITY_BOTTOM'
+	
+- `logoSize(int)`: To set the logo size. **Below mentioned are the values:**
+	- PlaceOptions.SIZE_SMALL
+	- PlaceOptions.SIZE_MEDIUM
+	- PlaceOptions.SIZE_LARGE
 
 **Note: To set the view mode pass PlaceOptions.MODE_FULLSCREEN or PlaceOptions.MODE_CARDS in build(int) method of the PlaceOptions.Builder class**
 
