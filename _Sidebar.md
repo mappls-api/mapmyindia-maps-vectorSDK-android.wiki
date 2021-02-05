@@ -31,3 +31,4 @@
 - [MapmyIndia Place Picker](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Place-Picker)
 - [MapmyIndia Scalebar Plugin](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Scalebar-Plugin)
 - [ELocation Strategy](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/ELocation-Strategy)
+- [MapmyIndia Direction Widget](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Direction-Widget)
