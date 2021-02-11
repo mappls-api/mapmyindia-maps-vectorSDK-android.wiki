@@ -1,6 +1,7 @@
 
 
 
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
 The following search services are available as part of the SDK bundled by default –
@@ -341,11 +342,15 @@ MapmyIndiaNearby.builder()
 #### Mandatory Parameter
 1. ``keyword(String)``: performs search on the basis of provided key
  2. ``setLocation(latitude, longitude)``:Provide the location around which the search will be performed 
+	 - setLocation also support eloc e.g., ``setLocation("MMI000")``
 
 #### Optional Parameters
 1. `sort(String)`` provides configured sorting operations for the client on cloud.**Below are the available sorts:**
--   **NearbyCriteria.DISTANCE_ASCENDING** **NearbyCriteria.DISTANCE_DESCENDING**  will sort data in order of distance from the passed location (default).
--   **NearbyCriteria.NAME_ASCENDING**  **NearbyCriteria.NAME_DESCENDING**  will sort the data on alphabetically bases.
+	-   **NearbyCriteria.DISTANCE_ASCENDING**
+	-  **NearbyCriteria.DISTANCE_DESCENDING**  will sort the data on distance basis.
+
+	-   **NearbyCriteria.NAME_ASCENDING**
+	-   **NearbyCriteria.NAME_DESCENDING**  will sort the data on alphabetically basis.
 
 2. ``page (integer)``: provides number of the page to provide results from.
 3. ``radius(integer)``: provides the range of distance to search over(default: 1000, min: 500, max: 10000)
@@ -704,4 +709,4 @@ Need support? contact us!
 Read about the latest updates & customer stories
 
 
-> © Copyright 2020. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
+> © Copyright 2021. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
