@@ -43,7 +43,7 @@ MapmyIndiaAutoSuggest.builder()
 
 ### Request Parameters
 #### Mandatory Parameter
- 1. ``query(String)`` : e.g. Shoes, Coffee, Versace, Gucci, H&M, Adidas, Starbucks, B130 {POI, House Number, keyword, tag}, EV Charging Station etc.
+ 1. ``query(String)`` : e.g. Shoes, Coffee, Versace, Gucci, H&M, Adidas, Starbucks, B130 {POI, House Number, keyword, tag}.
 #### Optional Parameters
  1.  ``setLocation(latitude, longitude)``: e.g. setLocation(28.454,77.435).
  2. `zoom (double)` : takes the zoom level of the current scope of the map (min: 4, max: 18).
@@ -57,11 +57,9 @@ MapmyIndiaAutoSuggest.builder()
     -   AutoSuggestCriteria.POD_DISTRICT
     -   AutoSuggestCriteria.POD_STATE
     -   AutoSuggestCriteria.POD_SUB_SUB_LOCALITY
-2.  `filter`  = This parameter helps you restrict the result either by mentioning a bounded area , to certain eloc (6 digit code to any poi, locality, city, etc.) or to a specific EV Charging station,  below mentioned are the various types:
+2.  `filter`  = This parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.) below mentioned are the various types:
     -   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407; 28.467375, 77.353513")
     -   `filter`  = cop: {eloc} (string) {e.g. filter("cop:YMCZ0J")
-    -   `filter` {for EV Charging Stations}  = model:(string);brandId:(string);plugType:(string) {e.g. filter("brandId:B420;plugType:IEC")} where 
-                                                B420 is brandId for Mahindra Electric and IEC is plugType.
 
 ### Response Code (as HTTP response code)
 #### Success:
@@ -343,7 +341,7 @@ MapmyIndiaNearby.builder()
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
-1. ``keyword(String)``: performs search on the basis of provided key
+1. ``keyword(String)``: performs search on the basis of provided keyword For eg: coffee, EV Charging Station etc
  2. ``setLocation(latitude, longitude)``:Provide the location around which the search will be performed 
 	 - setLocation also support eloc e.g., ``setLocation("MMI000")``
 
@@ -366,6 +364,11 @@ MapmyIndiaNearby.builder()
     -   NearbyCriteria.POD_LOCALITY
     -   NearbyCriteria.POD_CITY
     -   NearbyCriteria.POD_VILLAGE
+8.  `filter`  = This parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.) below mentioned are the various types:
+    -   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407; 28.467375, 77.353513")
+    -   `filter` {for EV Charging Stations}  = model:(string);brandId:(string);plugType:(string) {e.g. filter("brandId:B420;plugType:IEC")} where 
+                                                B420 is brandId for Mahindra Electric and IEC is plugType.
+
 
 
 ### Response Code (as HTTP response code)
