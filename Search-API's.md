@@ -355,7 +355,8 @@ MapmyIndiaNearby.builder()
 
 2. ``page (integer)``: provides number of the page to provide results from.
 3. ``radius(integer)``: provides the range of distance to search over(default: 1000, min: 500, max: 10000)
-4.  ``bounds (x1,y1;x2,y2)``: Allows the developer to send in map bounds to provide a nearby search of the geobounds. where x1,y1 are the lat lng of.
+4.  ``bounds (x1,y1;x2,y2)``: Allows the developer to send in map bounds to provide a nearby search within the bounds. 
+    {e.g. (bounds=28.56812,77.240519;28.532790,77.290854)
 5. ``userName(String)``: Use to set the user name
 6. ``richData(Boolean)``: rich data related to poi
 7. `pod`  (string) = it takes in the place type code which helps in restricting the results to certain chosen type. Access to this parameter is controlled from the backend. This parameter if provided will override any values provided in `keywords` request param.
@@ -364,9 +365,8 @@ MapmyIndiaNearby.builder()
     -   NearbyCriteria.POD_LOCALITY
     -   NearbyCriteria.POD_CITY
     -   NearbyCriteria.POD_VILLAGE
-8.  `filter`  = This parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.) below mentioned are the various types:
-    -   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407; 28.467375, 77.353513")
-    -   `filter` {for EV Charging Stations}  = model:(string);brandId:(string);plugType:(string) {e.g. filter("brandId:B420;plugType:IEC")} where 
+8.  `filter`  = This parameter helps you get a specific type of EV charging Station
+    -   `filter` = model:(string);brandId:(string);plugType:(string) {e.g. filter=brandId:B420;plugType:IEC} where 
                                                 B420 is brandId for Mahindra Electric and IEC is plugType.
 
 
