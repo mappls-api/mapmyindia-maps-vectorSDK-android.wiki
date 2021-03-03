@@ -366,7 +366,7 @@ MapmyIndiaNearby.builder()
     -   NearbyCriteria.POD_CITY
     -   NearbyCriteria.POD_VILLAGE
 8.  `filter(String)` : This parameter helps you get a specific type of EV charging Station
-    -   `filter` = model:(string);brandId:(string);plugType:(string) {e.g. filter("brandId:B420;plugType:IEC")} where B420 is brandId for Mahindra Electric and IEC is plugType.
+    -   `filter` = model:(string);brandId:(string);plugType:(string)
 
 
 
