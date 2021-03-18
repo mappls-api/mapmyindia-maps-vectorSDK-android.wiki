@@ -11,7 +11,7 @@ mapmyIndiaMap.addMarker(new MarkerOptions().eLoc(eLoc));
 
 To get the callback that marker is added or not:
 ~~~java
-mapmyIndiaMap.addMarker(new MarkerOptions().eLoc(eLoc), new MapboxMap.OnMarkerAddedListener() {  
+mapmyIndiaMap.addMarker(new MarkerOptions().eLoc(eLoc), new OnMarkerAddedListener() {  
     @Override  
   public void onSuccess() {  
         //On Marker Added Successfully  
