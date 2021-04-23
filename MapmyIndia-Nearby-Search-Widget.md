@@ -7,7 +7,7 @@
 
 ## [Introduction](#Introduction)
 
-The MapmyIndia Nearby Widget makes it easy to integrate the functionality to search nearby POIs for selected categories in your android application.. The Nearby Search widget provided as a means to enable radially search for Nearby Places on MapmyIndia Maps.
+The MapmyIndia Nearby Widget makes it easy to integrate the functionality to search nearby POIs for selected categories in your Android application. The Nearby Search widget provided as a means to enable radially search for Nearby Places on MapmyIndia Maps.
 
 The widget offers the following basic functionalities:
 
