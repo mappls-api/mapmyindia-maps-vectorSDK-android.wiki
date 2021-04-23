@@ -79,23 +79,11 @@ Add MapmyIndiaNearbyFragment in your activity:
 MapmyIndiaNearbyFragment nearbyFragment = MapmyIndiaNearbyFragment.newInstance();
 
 getSupportFragmentManager().beginTransaction().add(R.id.fragment_container, nearbyFragment, MapmyIndiaNearbyFragment.class.getSimpleName())  
-        .commit();
-
-                            //OR
-MapmyIndiaNearbyFragment nearbyFragment = MapmyIndiaNearbyFragment.newInstance(nearbyOptions);
-nearbyFragment.setCategoryList(categories);
-getSupportFragmentManager().beginTransaction().add(R.id.fragment_container, nearbyFragment, MapmyIndiaNearbyFragment.class.getSimpleName())  
         .commit();  
 ~~~
 
 #### Kotlin
 ~~~kotlin
-val nearbyFragment: MapmyIndiaNearbyFragment= MapmyIndiaNearbyFragment.newInstance(nearbyOptions)
-nearbyFragment.setCategoryList(categories)
-supportFragmentManager.beginTransaction().add(R.id.fragment_container, nearbyFragment, MapmyIndiaNearbyFragment::class.java.simpleName)  
-        .commit()
-                               
-                               //OR
 val nearbyFragment: MapmyIndiaNearbyFragment= MapmyIndiaNearbyFragment.newInstance()
 supportFragmentManager.beginTransaction().add(R.id.fragment_container, nearbyFragment, MapmyIndiaNearbyFragment::class.java.simpleName)  
         .commit()
@@ -124,14 +112,14 @@ nearbyFragment.setMapmyIndiaNearbyCallback(object : IMapmyIndiaNearbyCallback {
 Add MapmyIndiaNearbyActivity in your activity:  
 ####  java  
 ~~~java  
- Intent intent = new MapmyIndiaNearbyWidget.IntentBuilder().nearbyOptions(nearbyOptions).setCategoryList(categoryList).build(this);   
+ Intent intent = new MapmyIndiaNearbyWidget.IntentBuilder().build(this);   
  startActivityForResult(intent, 101);  
 ~~~  
   
 ####  Kotlin  
   
 ~~~kotlin  
-val intent = MapmyIndiaNearbyWidget.IntentBuilder().nearbyOptions(nearbyOptions).setCategoryList(categoryList).build(this)   
+val intent = MapmyIndiaNearbyWidget.IntentBuilder().build(this)   
 startActivityForResult(intent, 101)  
 ~~~  
   
