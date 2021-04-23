@@ -100,34 +100,6 @@ val nearbyFragment: MapmyIndiaNearbyFragment= MapmyIndiaNearbyFragment.newInstan
 supportFragmentManager.beginTransaction().add(R.id.fragment_container, nearbyFragment, MapmyIndiaNearbyFragment::class.java.simpleName)  
         .commit()
 ~~~
-You can use `NearbyOption` to set the following properties:  
-1. `radius(Integer)`: provides the range of distance to search over(default: 1000, min: 500, max: 10000)  
-2. `sortBy(String)`: provides configured sorting operations for the client on cloud.**Below are the available sorts:**  
-	 -   **NearbyCriteria.DISTANCE_ASCENDING**  
-	 -  **NearbyCriteria.DISTANCE_DESCENDING** will sort the data on distance basis.  
-   -   **NearbyCriteria.NAME_ASCENDING**  
-	 -   **NearbyCriteria.NAME_DESCENDING** will sort the data on alphabetically basis.  
-3. `searchBy(String)`: provides configurable search operations for the client on cloud. **Below are the available sorts:​**  
-	 - **NearbyCriteria.DISTANCE**  
-	 - **NearbyCriteria.IMPORTANCE** - will search data in order of prominence of the place.  
-4. `bounds(String)`: Allows the developer to send in map bounds to provide a nearby search within the bounds.   
-    {e.g. (bounds("28.56812,77.240519;28.532790,77.290854"))  
-5. `pod(String)`: it takes in the place type code which helps in restricting the results to certain chosen type. Access to this parameter is controlled from the backend. This parameter if provided will override any values provided in `keywords` request param.  
- **Below mentioned are the codes for the pod**  
-	 - NearbyCriteria.POD_SUB_LOCALITY  
-   - NearbyCriteria.POD_LOCALITY  
-   - NearbyCriteria.POD_CITY  
-   - NearbyCriteria.POD_STATE
-6. `filter(String)`: This parameter helps you get a specific type of EV charging Station  
-   - `filter` = model:(string);brandId:(string);plugType:(string)  
-7. `richData(Boolean)`:  Rich Data related to POI  
-8. `userName(String)`: Use to set the user name  
-  
-You can set List of `CategoryCode` with following constructor parameters:  
-1. `category (String)`: Name of the category that display on a view   
-2. `icon(Integer)`: To show icon of category  
-3. `categoryCode (List<String>)`: List of category codes  
-4. `markerIcon (Integer)`: Marker icon to display on a map  
 
 To get the selected nearby place use IMapmyIndiaNearbyCallback interface:
 #### Java
