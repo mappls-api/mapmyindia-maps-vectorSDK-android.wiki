@@ -6,6 +6,7 @@
 # MapmyIndia Nearby Search Widget - Advanced Details
 
 MapmyIndia Nearby Search Widget is highly configurable widget, it provides options to customized almost everything.
+For installation / basic information [click here](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Nearby-Search-Widget)
 
 ## [Advanced Configurations](#Advanced-Configurations)
 
