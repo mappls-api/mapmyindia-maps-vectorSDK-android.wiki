@@ -11,7 +11,7 @@ For installation / basic information [click here](https://github.com/MapmyIndia/
 
 ## [Advanced Configurations](#Advanced-Configurations)
 
-To set advanced configurations in nearby widget.
+To set advanced configurations in Nearby Search widget.
 ### Using MapmyIndiaNearbyFragment
 #### Java
 ~~~java
