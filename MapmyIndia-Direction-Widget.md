@@ -3,9 +3,18 @@
   
 # Direction Widget  
   
-A ready to use Fragment to show the Routes in an Android platform.  
-  
-## Setup your project	
+A ready to use Fragment to show the Routes in an Android platform.  It offers the following basic functionalities:
+
+1. Takes support of MapmyIndia Place search for searching locations of origin, destinations and via points.
+2. It allows to use origin and destinations in MapmyIndia's digital address (semicolon separated) eLoc or WGS 84 geographical coordinates both.
+3.  The ability to set the vehicle profile like driving, and biking.
+4. Easily set the resource for traffic and ETA information.
+
+For more details, please contact apisupport@mapmyindia.com.
+
+## Implementation
+
+### Setup your project	
 
 Follow these steps to add the SDK to your project –	
 
