@@ -45,3 +45,4 @@
    * [Launching Nearby Widget](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Nearby-Search-Widget#step-3----launching-nearby-widget)
      - [MapmyIndiaNearbyFragment](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Nearby-Search-Widget#mapmyindianearbyfragment)
      - [MapmyIndiaNearbyActivity](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Nearby-Search-Widget#mapmyindianearbyactivity)
+- [Version History](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/version_history)
