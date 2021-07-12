@@ -8,7 +8,7 @@
    * [Show Zoom Control button](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#show-zoom-control-button)
    * [Enable/Disable Zoom Gestures](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enabledisable-zoom-gesture)
    * [SDK Error Codes](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#sdk-error-codes)
-- [Set Country Regions](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/set_regions)
+- [Set Country Regions](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Set-Regions)
 - [Set MapmyIndia MapStyle](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Set-MapmyIndia-Style)
   * [List of Available Styles](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Set-MapmyIndia-Style#list-of-available-styles)
   * [Set MapmyIndia Style](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Set-MapmyIndia-Style#set-mapmyindia-style)
