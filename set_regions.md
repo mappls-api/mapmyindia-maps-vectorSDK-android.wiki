@@ -15,7 +15,9 @@ Why limit access?
 
 By reducing the amount of data querying & transference required, you can reduce your API transaction costs and also reduce the amount of time it takes for your job to process.
 
-To set that region, refer to the below code. Default is India ( "IND")
+Now, what you as a developer need to do is to specify a region in our APIs/SDKs from the list of globally applicable region values and that's it !![Country List]
+
+To set the region, refer to the below code. Default is India ( "IND")
 
 ```js
 MapmyIndiaAccountManager.getInstance().setRegion("KWT");
