@@ -20,3 +20,7 @@ To set that region, refer to the below code. Default is India ( "IND")
 ```js
 MapmyIndiaAccountManager.getInstance().setRegion("KWT");
 ```
+
+For any queries and support, please contact: 
+
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
