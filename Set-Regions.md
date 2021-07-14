@@ -15,7 +15,7 @@ Why limit access?
 
 By reducing the amount of data querying & transference required, you can reduce your API transaction costs and also reduce the amount of time it takes for your job to process.
 
-Now, what you as a developer need to do is to specify a region in our APIs/SDKs from the list of globally applicable region values and that's it !![Country List]
+Now, what you as a developer need to do is to specify a region in our APIs/SDKs from the list of globally applicable region values and that's it !! [See Country List](https://github.com/MapmyIndia/mapmyindia-rest-api/blob/master/docs/countryISO.md)
 
 To set the region, refer to the below code. Default is India ( "IND")
 
