@@ -1,3 +1,4 @@
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # MapmyIndia GeoFence View
 
@@ -220,6 +221,11 @@ To draw polygon Geofence
 ~~~kotlin
 geoFenceView.drawPolygonGeofence()
 ~~~
+
+To draw Rectangle Geofence
+~~~kotlin
+geoFenceView.drawQuadrilateralGeofence()
+~~~
 ## Restrict number of points in a polygon
 
 ~~~java
@@ -241,6 +247,13 @@ geoFenceView.setOnPolygonReachedMaxPointListener(new OnPolygonReachedMaxPointLis
 
 ~~~java
 geofenceView.simplifyWhenIntersectingPolygonDetected(true);
+~~~
+
+## Set Normal/Recatngle Polygon
+~~~java
+geoFence.setPolygonType(PolygonType.QUADRILATERAL);
+             //Normal
+             geoFence.setPolygonType(PolygonType.NORMAL);
 ~~~
 
 ## get center of plotted polygon
