@@ -249,7 +249,7 @@ geoFenceView.setOnPolygonReachedMaxPointListener(new OnPolygonReachedMaxPointLis
 geofenceView.simplifyWhenIntersectingPolygonDetected(true);
 ~~~
 
-## Set Normal/Recatngle Polygon
+## Set Normal/Recatangle Polygon
 ~~~java
 geoFence.setPolygonType(PolygonType.QUADRILATERAL);
              //Normal
