@@ -36,13 +36,13 @@ implementation 'com.mapmyindia.sdk:geoanalytics-plugin:0.1.0'
 12. `MapmyIndiaGeoAnalyticsType.SUB_LOCALITY`  
 13. `MapmyIndiaGeoAnalyticsType.SUB_SUB_LOCALITY`  
   
-#### To get the detailed list of available layer's and attribute's names, please use the [Listing API]() available here.  
+#### To get the detailed list of available layer's and attribute's names, please use the [Listing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-GeoAnalytics#mapmyindia-geoanalytics-listing-api) available here.  
   
 Now that you’re all caught up with the features, let's get down right to them and look at how you can integrate our Geoanlytics API to add data on your map in few simple steps.  
   
   
   
-## Step-1 Initialise GeoAnalytics Manager  
+## Step-1 Initialize GeoAnalytics Manager  
 #### Java  
 ~~~java  
 MapmyIndiaGeoAnalyticsPlugin geoAnalyticsPlugin = new MapmyIndiaGeoAnalyticsPlugin(mapView, mapmyIndiaMap);  
