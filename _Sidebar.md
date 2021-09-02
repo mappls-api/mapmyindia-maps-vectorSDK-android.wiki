@@ -28,6 +28,7 @@
      - [Routing API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Routes-&-Navigation-API's#routing-api)
      - [Driving Distance Matrix API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Routes-&-Navigation-API's#driving-distance-matrix-api)
   * [Feedback API](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Feedback-API)
+  * [Nearby Reports](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Nearby-Reports)
 - [MapmyIndia GeoAnalytics](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-GeoAnalytics)
 - [Place Autocomple Widget](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Place-Autocomplete-Widget)
    * [PlaceAutocompleteFragment](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Place-Autocomplete-Widget#placeautocompletefragment)
@@ -49,4 +50,3 @@
      - [MapmyIndiaNearbyActivity](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Nearby-Search-Widget#mapmyindianearbyactivity)
 - [Version History](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/version_history)
 - [Country List](https://github.com/MapmyIndia/mapmyindia-rest-api/blob/master/docs/countryISO.md)
-- [Nearby Reports](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Nearby-Reports)
