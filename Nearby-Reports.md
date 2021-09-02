@@ -1,6 +1,9 @@
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Nearby Reports
-Nearby Report API, enables you to add discovery of nearby reports by passing.
+MapmyIndia Reports APIs enable the user to report any incidents at any place with predefined categories and
+get that information on the Map and during Navigation.
+
+Our SDK allows you the developers to get smooth way to access these reports.
 
 **This feature is available from v6.8.15**
 
