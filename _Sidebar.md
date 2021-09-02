@@ -49,3 +49,4 @@
      - [MapmyIndiaNearbyActivity](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/MapmyIndia-Nearby-Search-Widget#mapmyindianearbyactivity)
 - [Version History](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/version_history)
 - [Country List](https://github.com/MapmyIndia/mapmyindia-rest-api/blob/master/docs/countryISO.md)
+- [Nearby Reports](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Nearby-Reports)
