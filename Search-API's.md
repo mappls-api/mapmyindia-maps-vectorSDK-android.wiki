@@ -1,7 +1,3 @@
-
-
-
-
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
 The following search services are available as part of the SDK bundled by default –
@@ -95,7 +91,8 @@ MapmyIndiaAutoSuggest.builder()
 6.  `placeName`(String): Name of the location.
 7.  `user`(String): Name of the user who add the place
 8.  `index`(Integer): the order where this result should be placed
-9. `addressTokens`(AddressToken)
+9. `distance`(Double): aerial distance in meters from reference location
+10. `addressTokens`(AddressToken)
 ##### AddressToken parameters:
 1. `houseNumber`(String): house number of the location.
 2. `houseName`(String): house name of the location.
