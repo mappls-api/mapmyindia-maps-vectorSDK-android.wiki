@@ -1,3 +1,4 @@
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
 The following search services are available as part of the SDK bundled by default –
@@ -53,9 +54,10 @@ MapmyIndiaAutoSuggest.builder()
     -   AutoSuggestCriteria.POD_DISTRICT
     -   AutoSuggestCriteria.POD_STATE
     -   AutoSuggestCriteria.POD_SUB_SUB_LOCALITY
-2.  `filter`  = This parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.) below mentioned are the various types:
+5.  `filter`(string)  = This parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.) below mentioned are the various types:
     -   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407; 28.467375, 77.353513")
     -   `filter`  = cop: {eloc} (string) {e.g. filter("cop:YMCZ0J")
+6. `hyperlocal`(Boolean): This parameter lets the search give results that are hyper-localized to the reference location passed in the location parameter. This means that nearby results are given a higher ranking than results far from the reference location. Highly prominent results will still appear in the search results, however they will be lower in the list of results. This parameter will work ONLY in conjunction with the location parameter.
 
 ### Response Code (as HTTP response code)
 #### Success:
