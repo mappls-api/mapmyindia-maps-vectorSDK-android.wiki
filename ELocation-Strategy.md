@@ -1,3 +1,4 @@
+﻿
 
 
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
@@ -31,15 +32,15 @@ mapmyIndiaMap.addMarker(new MarkerOptions().eLoc(eLoc), new OnMarkerAddedListene
 
 #### Java
 ~~~java
-mapmyIndiaMap.moveCamera("MMI000", 14);
-mapmyIndiaMap.easeCamera("MMI000", 14);
-mapmyIndiaMap.animateCamera("MMI000", 14);
+mapmyIndiaMap.moveCamera(CameraELocUpdateFactory.newELocZoom("MMI000", 14));  
+mapmyIndiaMap.easeCamera(CameraELocUpdateFactory.newELocZoom("MMI000", 14));  
+mapmyIndiaMap.animateCamera(CameraELocUpdateFactory.newELocZoom("MMI000", 14));
 ~~~
 #### Kotlin
 ~~~kotlin
-mapmyIndiaMap?.moveCamera("MMI000", 14.0)  
-mapmyIndiaMap?.easeCamera("MMI000", 14.0)
-mapmyIndiaMap?.animateCamera("MMI000", 14.0)
+mapmyIndiaMap?.moveCamera(CameraELocUpdateFactory.newELocZoom("MMI000", 14));  
+mapmyIndiaMap?.easeCamera(CameraELocUpdateFactory.newELocZoom("MMI000", 14));  
+mapmyIndiaMap?.animateCamera(CameraELocUpdateFactory.newELocZoom("MMI000", 14));
 ~~~
 ## To set Camera to particular eLoc Bound
 
@@ -47,15 +48,15 @@ mapmyIndiaMap?.animateCamera("MMI000", 14.0)
 
 #### Java
 ~~~java
-mapmyIndiaMap.moveCamera(eLocList, 10, 10, 10, 10);
-mapmyIndiaMap.easeCamera(eLocList, 10, 10, 10, 10);
-mapmyIndiaMap.animateCamera(eLocList, 10, 10, 10, 10);
+mapmyIndiaMap.moveCamera(CameraELocUpdateFactory.newELocBounds(eLocs, 10 , 100, 10, 10));  
+mapmyIndiaMap.easeCamera(CameraELocUpdateFactory.newELocBounds(eLocs, 10 , 100, 10, 10));  
+mapmyIndiaMap.animateCamera(CameraELocUpdateFactory.newELocBounds(eLocs, 10 , 100, 10, 10));
 ~~~
 #### Kotlin
 ~~~kotlin
-mapmyIndiaMap?.moveCamera(eLocList, 10, 10, 10, 10)  
-mapmyIndiaMap?.easeCamera(eLocList, 10, 10, 10, 10)
-mapmyIndiaMap?.animateCamera(eLocList, 10, 10, 10, 10)
+mapmyIndiaMap?.moveCamera(CameraELocUpdateFactory.newELocBounds(eLocs, 10 , 100, 10, 10));  
+mapmyIndiaMap?.easeCamera(CameraELocUpdateFactory.newELocBounds(eLocs, 10 , 100, 10, 10));  
+mapmyIndiaMap?.animateCamera(CameraELocUpdateFactory.newELocBounds(eLocs, 10 , 100, 10, 10));
 ~~~
 
 For any queries and support, please contact: 
@@ -77,4 +78,5 @@ Read about the latest updates & customer stories
 
 
 > © Copyright 2020. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
+
 
