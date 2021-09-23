@@ -5,7 +5,6 @@
    * [Enable/Disable Map Rotation Gessture](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enable-disable-map-rotation-gesture)
    * [Enable/Disable Map Scrolling Gesture](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enabledisable-map-scrolling-gesture)
    * [Enable/Disable Map Tilt Gesture](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enable-disable-map-tilt-gesture)
-   * [Show Zoom Control button](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#show-zoom-control-button)
    * [Enable/Disable Zoom Gestures](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#enabledisable-zoom-gesture)
    * [SDK Error Codes](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Map-UI-settings#sdk-error-codes)
 - [Set Country Regions](https://github.com/MapmyIndia/mapmyindia-maps-vectorSDK-android/wiki/Set-Regions)
