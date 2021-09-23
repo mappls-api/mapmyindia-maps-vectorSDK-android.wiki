@@ -1,3 +1,4 @@
+﻿
 
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Map UI settings
@@ -113,16 +114,6 @@ mapmyIndiaMap.getUiSettings().setTiltGesturesEnabled(false);
 ~~~kotlin
 mapmyIndiaMap?.uiSettings?.isTiltGesturesEnabled = false
 ~~~
-## Show Zoom control button
-To show or hide zoom control button:
-#### Java
-~~~java
-mapmyIndiaMap.getUiSettings().setZoomControlsEnabled(true);
-~~~
-#### Kotlin
-~~~kotlin
-mapmyIndiaMap?.uiSettings?.isZoomControlsEnabled = true
-~~~
 
 ## Enable/Disable Zoom Gesture
 To enable or disable zoom gesture
@@ -163,4 +154,5 @@ Read about the latest updates & customer stories
 
 
 > © Copyright 2020. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
+
 
