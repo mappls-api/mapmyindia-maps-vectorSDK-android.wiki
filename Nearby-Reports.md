@@ -1,3 +1,4 @@
+﻿
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Nearby Reports
 MapmyIndia Reports APIs enable the user to report any incidents at any place with predefined categories and
@@ -13,7 +14,7 @@ MapmyIndiaNearbyReport mapmyIndiaNearbyReport = MapmyIndiaNearbyReport.builder()
         .topLeft(Point.fromLngLat(latLng.getLongitude(), latLng.getLatitude()))  
         .bottomRight(Point.fromLngLat(latLng2.getLongitude(), latLng2.getLatitude()))  
         .build();  
-new MapmyIndiaNearbyReportManager(mapmyIndiaNearbyReport).call(new OnResponseCallback<NearbyReportResponse>() {  
+MapmyIndiaNearbyReportManager.newInstance(mapmyIndiaNearbyReport).call(new OnResponseCallback<NearbyReportResponse>() {  
     @Override  
   public void onSuccess(NearbyReportResponse nearbyReportResponse) {  
         
