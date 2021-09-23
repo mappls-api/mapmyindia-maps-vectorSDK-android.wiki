@@ -1,5 +1,3 @@
-
-
 ﻿![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 
@@ -10,30 +8,30 @@
 Routing and displaying driving directions on map, including instructions for navigation, distance to destination, traffic etc. are few of the most important parts of developing a map based application. This REST API calculates driving routes between specified locations including via points based on route type(fastest or shortest), includes delays for traffic congestion , and is capable of handling additional route parameters like: type of roads to avoid, travelling vehicle type etc.
 #### Java
 ~~~java
-MapmyIndiaDirections.builder()  
+MapmyIndiaDirections mapmyIndiaDirections = MapmyIndiaDirections.builder()  
         .origin(startPointLocal)  
         .steps(true)  
         .resource(DirectionsCriteria.RESOURCE_ROUTE_ETA)  
         .profile(DirectionsCriteria.PROFILE_DRIVING)  
         .overview(DirectionsCriteria.OVERVIEW_FULL)  
         .destination(endPointLocal)
-        .build()  
-        .enqueueCall(new Callback<DirectionsResponse>() {  
-            @Override  
-            public void onResponse(Call<DirectionsResponse> call, Response<DirectionsResponse> response) {  
-                //handle response   
-	    }  
+        .build();  
+MapmyIndiaDirectionManager.newInstance(mapmyIndiaDirections).call(new OnResponseCallback<DirectionsResponse>() {  
+    @Override  
+  public void onSuccess(DirectionsResponse response) {  
+        //Handle Response
+  }  
   
-            @Override  
-            public void onFailure(Call<DirectionsResponse> call, Throwable t) {  
-                 t.printStackTrace();  
-	    }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+       //Handle Error 
+  }  
+});
 ~~~
 
 #### Kotlin
 ~~~kotlin
-MapmyIndiaDirections.builder()  
+val mapmyIndiaDirections = MapmyIndiaDirections.builder()  
         .origin(startPointLocal)  
         .steps(true)  
         .resource(DirectionsCriteria.RESOURCE_ROUTE_ETA)  
@@ -41,14 +39,14 @@ MapmyIndiaDirections.builder()
         .overview(DirectionsCriteria.OVERVIEW_FULL)  
         .destination(endPointLocal)  
         .build()  
-        .enqueueCall(object : Callback<DirectionsResponse> {  
+MapmyIndiaDirectionManager.newInstance(mapmyIndiaDirections).call(object : OnResponseCallback<DirectionsResponse> {  
   
-            override fun onResponse(call: Call<DirectionsResponse>, response: Response<DirectionsResponse>) {  
+            override fun onSuccess(response: DirectionsResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<DirectionsResponse>, t: Throwable) {  
-                t.printStackTrace()  
-            }  
+           override fun onError(code: Int, message: String) {    
+               //handle Error  
+            } 
         })
 ~~~
 ### Request Parameters
@@ -59,24 +57,24 @@ MapmyIndiaDirections.builder()
 	- destination can also takes eLoc in parameter eg., `destination("MMI000")`
 #### Optional Parameter
 1. `profile(String)`: **Below are the available profile:**
-   - DirectionsCriteria.PROFILE_DRIVING **(Default)**:Meant for car routing
-   - DirectionsCriteria.PROFILE_WALKING:  Meant for pedestrian routing. Routing with this profile is restricted to route_adv only. region & rtype request parameters are not supported in pedestrian routing
-   - DirectionsCriteria.PROFILE_BIKING:Meant for two-wheeler routing. Routing with this profile is restricted to route_adv only. region & rtype request parameters are not supported in two-wheeler routing.
-   - DirectionsCriteria.PROFILE_TRUCKING:Meant for Truck routing. Routing with this profile is restricted to route_adv only. region & rtype request parameters are not supported in truck routing.
+	- DirectionsCriteria.PROFILE_DRIVING **(Default)**:Meant for car routing
+	- DirectionsCriteria.PROFILE_WALKING:  Meant for pedestrian routing. Routing with this profile is restricted to route_adv only. region & rtype request parameters are not supported in pedestrian routing
+	- DirectionsCriteria.PROFILE_BIKING:Meant for two-wheeler routing. Routing with this profile is restricted to route_adv only. region & rtype request parameters are not supported in two-wheeler routing.
+	- DirectionsCriteria.PROFILE_TRUCKING:Meant for Truck routing. Routing with this profile is restricted to route_adv only. region & rtype request parameters are not supported in truck routing.
 2. `resource(String)`:  **Below are the available resource:**
-    - DirectionsCriteria.RESOURCE_ROUTE **(Default)**: to calculate a route & its duration without considering traffic conditions.
-    - DirectionsCriteria.RESOURCE_ROUTE_ETA get the updated duration of a route considering live traffic; Applicable for India only "region=ind" and "rtype=1" is not supported. This is different from route_traffic; since this doesn't search for a route considering traffic, it only applies delays to the default route.
-   - DirectionsCriteria.RESOURCE_ROUTE_TRAFFIC:  
-to search for routes considering live traffic; Applicable for India only “region=ind” and “rtype=1” is not supported
+	- DirectionsCriteria.RESOURCE_ROUTE **(Default)**: to calculate a route & its duration without considering traffic conditions.
+	- DirectionsCriteria.RESOURCE_ROUTE_ETA get the updated duration of a route considering live traffic; Applicable for India only "region=ind" and "rtype=1" is not supported. This is different from route_traffic; since this doesn't search for a route considering traffic, it only applies delays to the default route.
+	- DirectionsCriteria.RESOURCE_ROUTE_TRAFFIC:  
+	  to search for routes considering live traffic; Applicable for India only “region=ind” and “rtype=1” is not supported
 3. ``steps(Boolean)``:Return route steps for each route leg. Possible values are true/false. By default it will be used as false.
 4. ``overView(String)``: Add overview geometry either full, simplified according to highest zoom level it could be display on, or not at all. **Below are the available value:**
 	- DirectionsCriteria.OVERVIEW_FULL
 	- DirectionsCriteria.OVERVIEW_FALSE
 	- DirectionsCriteria.OVERVIEW_SIMPLIFIED
 5. ``excludes(String...)``: Additive list of road classes to avoid, order does not matter. **Below are the available value:**
-    - DirectionsCriteria.EXCLUDE_FERRY
-    - DirectionsCriteria.EXCLUDE_MOTORWAY
-    - DirectionsCriteria.EXCLUDE_TOLL
+	- DirectionsCriteria.EXCLUDE_FERRY
+	- DirectionsCriteria.EXCLUDE_MOTORWAY
+	- DirectionsCriteria.EXCLUDE_TOLL
 6. ``addWaypoint(Point)``: pass single waypoint at a time
 	- addWapoint also takes eLoc in parameter eg., `addWaypoint("MMI000")`
 7. ``alternatives(Boolean)``: Search for alternative routes.
@@ -129,10 +127,10 @@ to search for routes considering live traffic; Applicable for India only “regi
 8. `intersections()` (List`<StepIntersection>`): A list of StepIntersection objects that are passed along the segment, the very first belonging to the StepManeuver
 ##### StepManeuver result parameters:
 1. `location()`(Point): A Point describing the location of the turn
-2. bearingBefore() (Double): The clockwise angle from true north to the direction of travel immediately before the maneuver.
-3. bearingAfter() (Double): The clockwise angle from true north to the direction of travel immediately after the maneuver.
-4. type() (String): An optional string indicating the direction change of the maneuver.
-5. modifier() (String): A string indicating the type of maneuver. New identifiers might be introduced without API change. Types unknown to the client should be handled like the .turn. type, the existence of correct modifier values is guaranteed.
+2. `bearingBefore()` (Double): The clockwise angle from true north to the direction of travel immediately before the maneuver.
+3. `bearingAfter() `(Double): The clockwise angle from true north to the direction of travel immediately after the maneuver.
+4. `type()` (String): An optional string indicating the direction change of the maneuver.
+5. `modifier()` (String): A string indicating the type of maneuver. New identifiers might be introduced without API change. Types unknown to the client should be handled like the .turn. type, the existence of correct modifier values is guaranteed.
 ##### StepIntersection result parameters:
 1. `location()` (Point): point describing the location of the turn.
 2. `bearings()` (List`<Integer>`): A list of bearing values (e.g. [0,90,180,270]) thxat are available at the intersection. The bearings describe all available roads at the intersection.
@@ -140,9 +138,9 @@ to search for routes considering live traffic; Applicable for India only “regi
 4. `entry()` (List`<Boolean>`): A list of entry flags, corresponding in a 1:1 relationship to the bearings. A value of true indicates that the respective road could be entered on a valid route. false indicates that the turn onto the respective road would violate a restriction.
 5. `in() `(Integer): index into bearings/entry array. Used to calculate the bearing just before the turn. Namely, the clockwise angle from true north to the direction of travel immediately before the maneuver/passing the intersection. Bearings are given relative to the intersection. To get the bearing in the direction of driving, the bearing has to be rotated by a value of 180. The value is not supplied for depart maneuvers.
 6. `out()` (Integer): index into the bearings/entry array. Used to extract the bearing just after the turn. Namely, The clockwise angle from true north to the direction of travel immediately after the maneuver/passing the intersection. The value is not supplied for arrive maneuvers.
-7. `lanes()` (List`<IntersectionLanes>`Array of IntersectionLanes objects that denote the available turn lanes at the intersection. If no lane information is available for an intersection, the lanes property will not be present.): 
-		- `valid()`(Boolean): verifying lane info.
-		- `indications()` (List`<String>`): Indicating a sign of directions like Straight, Slight Left, Right, etc.
+7. `lanes()` (List`<IntersectionLanes>`Array of IntersectionLanes objects that denote the available turn lanes at the intersection. If no lane information is available for an intersection, the lanes property will not be present.):
+   - `valid()`(Boolean): verifying lane info.
+   - `indications()` (List`<String>`): Indicating a sign of directions like Straight, Slight Left, Right, etc.
 #### DirectionsWaypoint Response result parameters:
 1. `name()` (String): Name of the street the coordinate snapped to.
 2. `location()` (Point): Point describing the snapped location of the waypoint.
@@ -156,41 +154,41 @@ Get driving time and distance between a center point and up to 10 destination po
 
 #### Java
 ~~~java
-MapmyIndiaDistanceMatrix.builder()  
+MapmyIndiaDistanceMatrix mapmyIndiaDistanceMatrix = MapmyIndiaDistanceMatrix.builder()  
         .profile(DirectionsCriteria.PROFILE_DRIVING)  
         .resource(DirectionsCriteria.RESOURCE_DISTANCE)  
         .coordinate(Point.fromLngLat(80.502113, 8.916787))  
         .coordinate(Point.fromLngLat(28.5505073, 77.2689367))  
-        .build()  
-        .enqueueCall(new Callback<DistanceResponse>() {  
-            @Override  
-	    public void onResponse(Call<DistanceResponse> call, Response<DistanceResponse> response) {  
-                //handle response    
-	    }  
+        .build();  
+MapmyIndiaDistanceMatrixManager.newInstance(mapmyIndiaDistanceMatrix).call(new OnResponseCallback<DistanceResponse>() {  
+    @Override  
+  public void onSuccess(DistanceResponse response) {  
+        //Handle Response
+  }  
   
-            @Override  
-	    public void onFailure(Call<DistanceResponse> call, Throwable t) {  
-                t.printStackTrace();  
-	    }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+       //Handle Error
+  }  
+});
 ~~~
 #### Kotlin
 ~~~kotlin
-MapmyIndiaDistanceMatrix.builder()  
-        .profile(DirectionsCriteria.PROFILE_DRIVING)  
-        .resource(DirectionsCriteria.RESOURCE_DISTANCE)  
-        .coordinate(Point.fromLngLat(80.502113, 8.916787))  
-        .coordinate(Point.fromLngLat(28.5505073, 77.2689367))  
-        .build()  
-        .enqueueCall(object : Callback<DistanceResponse> {  
-  
-            override fun onResponse(call: Call<DistanceResponse>, response: Response<DistanceResponse>) {  
-                //handle response  
-            }  
-            override fun onFailure(call: Call<DistanceResponse>, t: Throwable) {  
-                t.printStackTrace()  
-            }  
-        })
+val mapmyIndiaDistanceMatrix = MapmyIndiaDistanceMatrix.builder()
+	.profile(DirectionsCriteria.PROFILE_DRIVING)
+	.resource(DirectionsCriteria.RESOURCE_DISTANCE)
+	.coordinate(Point.fromLngLat(80.502113, 8.916787))
+	.coordinate(Point.fromLngLat(28.5505073, 77.2689367))
+	.build()
+MapmyIndiaDistanceMatrixManager.newInstance(mapmyIndiaDistanceMatrix).call(object : Callback<DistanceResponse> {
+
+	override fun onSuccess(response: DistanceResponse) {
+		//handle response  
+	}
+	override fun onError(code: Int, message: String) {
+		//handle Error  
+	}
+})
 ~~~
 ### Request Parameter
 #### Manadatory  Parameter
@@ -237,9 +235,9 @@ MapmyIndiaDistanceMatrix.builder()
 2.  `durations`(List`<Double[]>`): Duration in seconds for source to source (default 0), 1st, 2nd, 3rd secondary locations... from source.
 3. `distances`(List`<Double[]>`): Distance in meters for source to source (default 0), 1st, 2nd, 3rd secondary locations... from source.
 
-For any queries and support, please contact: 
+For any queries and support, please contact:
 
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
@@ -256,3 +254,4 @@ Read about the latest updates & customer stories
 
 
 > © Copyright 2021. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions).
+
