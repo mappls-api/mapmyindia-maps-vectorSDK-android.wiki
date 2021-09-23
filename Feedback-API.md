@@ -1,4 +1,3 @@
-
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
 # Feedback API
@@ -7,50 +6,54 @@ If you want to send feedback for search and selection user made you can use this
 
 #### Java
 ~~~java
-MapmyIndiaFeedback.builder()  
+MapmyIndiaFeedback mapmyIndiaFeedback = MapmyIndiaFeedback.builder()  
         .typedKeyword("Map")  
         .eLoc("mmi000")  
+        .locationName("Map")
         .index(1)  
         .longitude(77.0)  
         .latitude(28.0)  
         .userName(userName)  
         .appVersion(BuildConfig.VERSION_NAME)  
-        .build().enqueueCall(new Callback<Void>() {  
-         @Override  
-         public void onResponse(Call<Void> call, Response<Void> response) {  
-             //Success  
-         }  
+        .build();  
+MapmyIndiaFeedbackManager.newInstance(mapmyIndiaFeedback).call(new OnResponseCallback<Void>() {  
+    @Override  
+    public void onSuccess(Void response) {  
+        //Handle response  
+    }  
   
-         @Override  
-         public void onFailure(Call<Void> call, Throwable t) {  
-             t.printStackTrace();  
-         }  
+    @Override  
+    public void onError(int code, String message) {  
+        //Handle error  
+    }  
 });
 ~~~
 #### Kotlin
 ~~~kotlin
-MapmyIndiaFeedback.builder()  
-        .typedKeyword("Map")  
-        .eLoc("mmi000")  
-        .index(1)  
-        .longitude(77.0)  
-        .latitude(28.0)  
-        .userName(userName)  
-        .appVersion(BuildConfig.VERSION_NAME)  
-        .build().enqueueCall(object : Callback<Void?> {  
-            override fun onResponse(call: Call<Void?>, response: Response<Void?>) { 
-               //Success  
-            }  
-  
-            override fun onFailure(call: Call<Void?>, t: Throwable) {  
-                t.printStackTrace()  
-            }  
-        })
+val mapmyIndiaFeedback = MapmyIndiaFeedback.builder()
+    .typedKeyword("Map")
+    .eLoc("mmi000")
+    .locationName("Map")
+    .index(1)
+    .longitude(77.0)
+    .latitude(28.0)
+    .userName(userName)
+    .appVersion(BuildConfig.VERSION_NAME)
+    .build()
+MapmyIndiaFeedbackManager.newInstance(mapmyIndiaFeedback).call(object : OnResponseCallback<Void?> {
+    override fun onSuccess(response: Void?) {
+        //Success  
+    }
+
+    override fun onError(code: Int, message: String) {
+        //Handle Error  
+    }
+})
 ~~~
 ### Request Parameters
 
 #### Mandatory Parameter
-1.  `typedKeyword (String)` : The string that was searched. Must be 2 characters or more.  
+1.  `typedKeyword (String)` : The string that was searched. Must be 2 characters or more.
 2. `eLoc (String)` : eLoc of the location that was selected. Must be exactly 6 characters.
 3. `index (Integer)` : the index of the selected object that was returned from the search.
 4. `userName (String)` : the username of the user that’s logged in.
@@ -91,9 +94,9 @@ MapmyIndiaFeedback.builder()
 The response of this API would be empty. Success would be denoted by the response codes and error would be denoted with the response codes.
 
 
-For any queries and support, please contact: 
+For any queries and support, please contact:
 
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
@@ -110,4 +113,5 @@ Read about the latest updates & customer stories
 
 
 > © Copyright 2020. CE Info Systems Pvt. Ltd. All Rights Reserved. | [Terms & Conditions](http://www.mapmyindia.com/api/terms-&-conditions)
+
 
