@@ -1,3 +1,4 @@
+﻿
 
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 
@@ -44,7 +45,7 @@ mapmyIndiaMap.setMapmyIndiaStyle(name, new OnStyleLoadListener() {
        }  
   
        @Override  
-       public void onStyleLoaded() {   
+       public void onStyleLoaded(Style styles) {   
            Toast.makeText(MapActivity.this, "onStyleLoaded", Toast.LENGTH_SHORT).show();  
   
        }  
@@ -60,7 +61,7 @@ mapmyIndiaMap.setMapmyIndiaStyle(style, object : OnStyleLoadListener {
                 Toast.makeText(this@MainActivity, p0, Toast.LENGTH_LONG).show()
             }
 
-            override fun onStyleLoaded() {
+            override fun onStyleLoaded(style: Style) {
                 Toast.makeText(this@MainActivity, "Style loaded Successfully", Toast.LENGTH_LONG).show()
             }
         })
