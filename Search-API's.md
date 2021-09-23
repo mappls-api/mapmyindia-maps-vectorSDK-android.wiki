@@ -1,3 +1,4 @@
+﻿
 
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)
 # Search API's
@@ -7,56 +8,56 @@ The following search services are available as part of the SDK bundled by defaul
 The Autosuggest API helps users to complete queries faster by adding intelligent search capabilities to your web or mobile app. This API returns a list of results as well as suggested queries as the user types in the search field.
 #### Java
 ~~~java
-MapmyIndiaAutoSuggest.builder()  
+MapmyIndiaAutoSuggest mapmyIndiaAutoSuggest = MapmyIndiaAutoSuggest.builder()  
         .query(searchText)  
-        .build()  
-        .enqueueCall(new Callback<AutoSuggestAtlasResponse>() {  
-            @Override  
-            public void onResponse(@NonNull Call<AutoSuggestAtlasResponse> call, @NonNull Response<AutoSuggestAtlasResponse> response) {  
-                //handle response   
-            }  
+        .build();  
+MapmyIndiaAutosuggestManager.newInstance(mapmyIndiaAutoSuggest).call(new OnResponseCallback<AutoSuggestAtlasResponse>() {  
+    @Override  
+  public void onSuccess(AutoSuggestAtlasResponse response) {  
+        //handle response   
+  }  
   
-            @Override  
-            public void onFailure(@NonNull Call<AutoSuggestAtlasResponse> call, @NonNull Throwable t) {  
-                t.printStackTrace();  
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+       //handle Error
+  }  
+});
 ~~~
 #### Kotlin
-  
-  ~~~kotlin
-MapmyIndiaAutoSuggest.builder()  
+
+~~~kotlin
+val mapmyIndiaAutoSuggest =MapmyIndiaAutoSuggest.builder()  
         .query(searchText)  
         .build()  
-        .enqueueCall(object : Callback<AutoSuggestAtlasResponse> {  
-            override fun onResponse(call: Call<AutoSuggestAtlasResponse>, response: Response<AutoSuggestAtlasResponse>) {  
+MapmyIndiaAutosuggestManager.newInstance(mapmyIndiaAutoSuggest).call(object : OnResponseCallback<AutoSuggestAtlasResponse> {  
+            override fun onSuccess(response: AutoSuggestAtlasResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<AutoSuggestAtlasResponse>, t: Throwable) {  
-                t.printStackTrace()  
+            override fun onError(code: Int, message: String) {  
+                //handle Error
             }  
         })
 ~~~
 
 ### Request Parameters
 #### Mandatory Parameter
- 1. ``query(String)`` : e.g. Shoes, Coffee, Versace, Gucci, H&M, Adidas, Starbucks, B130 {POI, House Number, keyword, tag}.
+1. ``query(String)`` : e.g. Shoes, Coffee, Versace, Gucci, H&M, Adidas, Starbucks, B130 {POI, House Number, keyword, tag}.
 #### Optional Parameters
- 1.  ``setLocation(latitude, longitude)``: e.g. setLocation(28.454,77.435).
- 2. `zoom (double)` : takes the zoom level of the current scope of the map (min: 4, max: 18).
+1.  ``setLocation(latitude, longitude)``: e.g. setLocation(28.454,77.435).
+2. `zoom (double)` : takes the zoom level of the current scope of the map (min: 4, max: 18).
 3. ``tokenizeAddress(boolean)``: provides the different address attributes in a structured object.
 4. `pod`  (string) = it takes in the place type code which helps in restricting the results to certain chosen type.**Below mentioned are the codes for the pod**
-    -   AutoSuggestCriteria.POD_SUB_LOCALITY
-    -   AutoSuggestCriteria.POD_LOCALITY
-    -   AutoSuggestCriteria.POD_CITY
-    -   AutoSuggestCriteria.POD_VILLAGE
-    -   AutoSuggestCriteria.POD_SUB_DISTRICT
-    -   AutoSuggestCriteria.POD_DISTRICT
-    -   AutoSuggestCriteria.POD_STATE
-    -   AutoSuggestCriteria.POD_SUB_SUB_LOCALITY
+	-   AutoSuggestCriteria.POD_SUB_LOCALITY
+	-   AutoSuggestCriteria.POD_LOCALITY
+	-   AutoSuggestCriteria.POD_CITY
+	-   AutoSuggestCriteria.POD_VILLAGE
+	-   AutoSuggestCriteria.POD_SUB_DISTRICT
+	-   AutoSuggestCriteria.POD_DISTRICT
+	-   AutoSuggestCriteria.POD_STATE
+	-   AutoSuggestCriteria.POD_SUB_SUB_LOCALITY
 5.  `filter`(string)  = This parameter helps you restrict the result either by mentioning a bounded area or to certain eloc (6 digit code to any poi, locality, city, etc.) below mentioned are the various types:
-    -   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407; 28.467375, 77.353513")
-    -   `filter`  = cop: {eloc} (string) {e.g. filter("cop:YMCZ0J")
+	-   `filter`  = bounds: lat1, lng1; lat2, lng2 (latitude, longitude) {e.g. filter("bounds: 28.598882, 77.212407; 28.467375, 77.353513")
+	-   `filter`  = cop: {eloc} (string) {e.g. filter("cop:YMCZ0J")
 6. `hyperlocal`(Boolean): This parameter lets the search give results that are hyper-localized to the reference location passed in the location parameter. This means that nearby results are given a higher ranking than results far from the reference location. Highly prominent results will still appear in the search results, however they will be lower in the list of results. This parameter will work ONLY in conjunction with the location parameter.
 
 ### Response Code (as HTTP response code)
@@ -102,7 +103,7 @@ MapmyIndiaAutoSuggest.builder()
 4. `street`(String): name of the street. (if applicable)
 5. `subSubLocality`(String): the sub-sub-locality to which the location belongs. (if applicable)
 6. `subLocality`(String): the sub-locality to which the location belongs. (if applicable)
-7. `locality`(String): the locality to which the location belongs. (if applicable) 
+7. `locality`(String): the locality to which the location belongs. (if applicable)
 8. `village`(String): the village to which the location belongs. (if applicable)
 9. `subDistrict`(String): the sub-district to which the location belongs. (if applicable)
 10. `district`(String): the district to which the location belongs. (if applicable)
@@ -119,55 +120,55 @@ MapmyIndiaAutoSuggest.builder()
 Our Geocoding API converts real addresses into these geographic coordinates (latitude/longitude) to be placed on a map, be it for any street, area, postal code, POI or a house number etc.
 #### Java
 ~~~java
-MapmyIndiaGeoCoding.builder()  
-        .setAddress("Delhi")  
-        .build()  
-        .enqueueCall(new Callback<GeoCodeResponse>() {  
-            @Override  
-            public void onResponse(Call<GeoCodeResponse> call, Response<GeoCodeResponse> response) {  
-                //handle response   
-            }     
+MapmyIndiaGeoCoding mapmyIndiaGeoCoding = MapmyIndiaGeoCoding.builder()  
+         .setAddress("Delhi")  
+         .build();  
+MapmyIndiaGeoCodingManager.newInstance(mapmyIndiaGeoCoding).call(new OnResponseCallback<GeoCodeResponse>() {  
+    @Override  
+  public void onSuccess(GeoCodeResponse response) {  
+        //handle response   
+  }  
   
-            @Override  
-            public void onFailure(Call<GeoCodeResponse> call, Throwable t) {  
-                t.printStackTrace();  
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+         //handle Error
+  }  
+});
 ~~~
 
 #### Kotlin
 ~~~kotlin
-MapmyIndiaGeoCoding.builder()  
+val mapmyIndiaGeoCoding = MapmyIndiaGeoCoding.builder()  
         .setAddress("Delhi")  
         .build()  
-        .enqueueCall(object : Callback<GeoCodeResponse> {  
-            override fun onResponse(call: Call<GeoCodeResponse>, response: Response<GeoCodeResponse>) {  
+MapmyIndiaGeoCodingManager.newInstance(mapmyIndiaGeoCoding).call(object : OnResponseCallback<GeoCodeResponse> {  
+            override fun onSuccess(response: GeoCodeResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<GeoCodeResponse>, t: Throwable) {  
-                t.printStackTrace()  
+            override fun onError(code: Int, message: String) {  
+                //handle Error 
             }  
         })
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
- 1. ``setAddress(String)`` : address to be geocoded e.g. 237 Okhla industrial estate phase 3 new delhi, delhi 110020.
+1. ``setAddress(String)`` : address to be geocoded e.g. 237 Okhla industrial estate phase 3 new delhi, delhi 110020.
 #### Optional Parameters
- 1.  ``itemCount(Integer)``: parameter can be set to get maximum number of result items from the API (default: 1).
- 2. ``podFilter(String)``This parameter can be used to set admin level restriction. The result will be either the given admin level or equivalent admin or higher in the hierarchy.  **Below mentioned are the codes for the pod:**
-	 - GeoCodingCriteria.POD_HOUSE_NUMBER
-	 - GeoCodingCriteria.POD_HOUSE_NAME 
-	 - GeoCodingCriteria.POD_POINT_OF_INTEREST 
-	 - GeoCodingCriteria.POD_STREET 
-	 - GeoCodingCriteria.POD_SUB_SUB_LOCALITY 
-	 - GeoCodingCriteria.POD_VILLAGE 
-	 - GeoCodingCriteria.POD_SUB_LOCALITY 
-	 - GeoCodingCriteria.POD_SUB_DISTRICT 
-	 - GeoCodingCriteria.POD_LOCALITY
-	 - GeoCodingCriteria.POD_CITY
-	 - GeoCodingCriteria.POD_DISTRICT
-	 - GeoCodingCriteria.POD_PINCODE
-	 - GeoCodingCriteria.POD_STATE
+1.  ``itemCount(Integer)``: parameter can be set to get maximum number of result items from the API (default: 1).
+2. ``podFilter(String)``This parameter can be used to set admin level restriction. The result will be either the given admin level or equivalent admin or higher in the hierarchy.  **Below mentioned are the codes for the pod:**
+	- GeoCodingCriteria.POD_HOUSE_NUMBER
+	- GeoCodingCriteria.POD_HOUSE_NAME
+	- GeoCodingCriteria.POD_POINT_OF_INTEREST
+	- GeoCodingCriteria.POD_STREET
+	- GeoCodingCriteria.POD_SUB_SUB_LOCALITY
+	- GeoCodingCriteria.POD_VILLAGE
+	- GeoCodingCriteria.POD_SUB_LOCALITY
+	- GeoCodingCriteria.POD_SUB_DISTRICT
+	- GeoCodingCriteria.POD_LOCALITY
+	- GeoCodingCriteria.POD_CITY
+	- GeoCodingCriteria.POD_DISTRICT
+	- GeoCodingCriteria.POD_PINCODE
+	- GeoCodingCriteria.POD_STATE
 3. ``bias(String)``: This parameter can be used to set Urban or Rural bias. A positive value sets the Urban bias and a negative value sets Rural bias. **Below mentioned are the codes for the bias:**
 	- GeoCodingCriteria.BIAS_DEFAULT (No bias)
 	- GeoCodingCriteria.BIAS_RURAL
@@ -221,34 +222,34 @@ Reverse Geocoding is a process to give the closest matching address to a provide
 
 #### Java
 ~~~java
-MapmyIndiaReverseGeoCode.builder()  
-        .setLocation(28, 77)  
-        .build()  
-        .enqueueCall(new Callback<PlaceResponse>() {  
-            @Override  
-            public void onResponse(Call<PlaceResponse> call,Response<PlaceResponse> response) {  
-                //handle response   
- }  
+MapmyIndiaReverseGeoCode mapmyIndiaReverseGeoCode = MapmyIndiaReverseGeoCode.builder()  
+        .setLocation(28,77)  
+        .build();  
+MapmyIndiaReverseGeoCodeManager.newInstance(mapmyIndiaReverseGeoCode).call(new OnResponseCallback<PlaceResponse>() {  
+    @Override  
+  public void onSuccess(PlaceResponse response) {  
+        //Handle Response
+  }  
   
-            @Override  
-            public void onFailure(Call<PlaceResponse> call, Throwable t) {  
-                t.printStackTrace();  
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+        //Handle Error
+  }  
+});
 ~~~
 
 #### Kotlin
 ~~~kotlin
-MapmyIndiaReverseGeoCode.builder()  
+val mapmyIndiaReverseGeoCode = MapmyIndiaReverseGeoCode.builder()  
         .setLocation(28.0, 77.0)  
         .build()  
-        .enqueueCall(object : Callback<PlaceResponse> {  
+MapmyIndiaReverseGeoCodeManager.newInstance(mapmyIndiaReverseGeoCode).call(object : OnResponseCallback<PlaceResponse> {  
   
-            override fun onResponse(call: Call<PlaceResponse>, response: Response<PlaceResponse>) {  
+            override fun onSuccess(response: PlaceResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<PlaceResponse>, t: Throwable) {  
-                t.printStackTrace()  
+            override fun onError(code: Int, message: String) {  
+                //handle Error 
             }  
         })
 ~~~
@@ -306,43 +307,43 @@ MapmyIndiaReverseGeoCode.builder()
 Nearby Places API, enables you to add discovery and search of nearby POIs by searching for a generic keyword used to describe a category of places or via the unique code assigned to that category.
 #### Java
 ~~~java
-MapmyIndiaNearby.builder()  
+MapmyIndiaNearby mapmyIndiaNearby = MapmyIndiaNearby.builder()
+        .setLocation(28,77)  
         .keyword("Parking")  
-        .setLocation(28d, 77d)  
-        .build()  
-        .enqueueCall(new Callback<NearbyAtlasResponse>() {  
-            @Override  
-            public void onResponse(Call<NearbyAtlasResponse> call, Response<NearbyAtlasResponse> response) {  
-                //handle response  
-            }  
+        .build();  
+MapmyIndiaNearbyManager.newInstance(mapmyIndiaNearby).call(new OnResponseCallback<NearbyAtlasResponse>() {  
+    @Override  
+  public void onSuccess(NearbyAtlasResponse response) {  
+        //Handle Response
+  }  
   
-            @Override  
-            public void onFailure(Call<NearbyAtlasResponse> call, Throwable t) {  
-                t.printStackTrace();  
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+       //Handle Error
+  }  
+});
 ~~~
 #### Kotlin
 ~~~kotlin
-MapmyIndiaNearby.builder()  
+val mapmyIndiaNearby = MapmyIndiaNearby.builder()  
         .keyword("Parking")  
         .setLocation(28.0, 77.0)  
         .build()  
-        .enqueueCall(object : Callback<NearbyAtlasResponse> {  
+MapmyIndiaNearbyManager.newInstance(mapmyIndiaNearby).call(object : OnResponseCallback<NearbyAtlasResponse> {  
   
-            override fun onResponse(call: Call<NearbyAtlasResponse>, response: Response<NearbyAtlasResponse>) {  
+            override fun onSuccess(response: NearbyAtlasResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<NearbyAtlasResponse>, t: Throwable) {  
-                t.printStackTrace()  
+            override fun onError(code: Int, message: String) {  
+                //handle Error 
             }  
         })
 ~~~
 ### Request Parameters
 #### Mandatory Parameter
 1. ``keyword(String)``: performs search on the basis of provided keyword For eg: coffee, EV Charging Station etc
- 2. ``setLocation(latitude, longitude)``:Provide the location around which the search will be performed 
-	 - setLocation also support eloc e.g., ``setLocation("MMI000")``
+2. ``setLocation(latitude, longitude)``:Provide the location around which the search will be performed
+	- setLocation also support eloc e.g., ``setLocation("MMI000")``
 
 #### Optional Parameters
 1. ``sort(String)``: provides configured sorting operations for the client on cloud.**Below are the available sorts:**
@@ -354,18 +355,18 @@ MapmyIndiaNearby.builder()
 
 2. ``page (integer)``: provides number of the page to provide results from.
 3. ``radius(integer)``: provides the range of distance to search over(default: 1000, min: 500, max: 10000)
-4.  ``bounds(String)``: Allows the developer to send in map bounds to provide a nearby search within the bounds. 
-    {e.g. (bounds("28.56812,77.240519;28.532790,77.290854"))
+4.  ``bounds(String)``: Allows the developer to send in map bounds to provide a nearby search within the bounds.
+	{e.g. (bounds("28.56812,77.240519;28.532790,77.290854"))
 5. ``userName(String)``: Use to set the user name
 6. ``richData(Boolean)``: rich data related to poi
 7. `pod (string)` : it takes in the place type code which helps in restricting the results to certain chosen type. Access to this parameter is controlled from the backend. This parameter if provided will override any values provided in `keywords` request param.
- **Below mentioned are the codes for the pod**
-    -   NearbyCriteria.POD_SUB_LOCALITY
-    -   NearbyCriteria.POD_LOCALITY
-    -   NearbyCriteria.POD_CITY
-    -   NearbyCriteria.POD_VILLAGE
+   **Below mentioned are the codes for the pod**
+	-   NearbyCriteria.POD_SUB_LOCALITY
+	-   NearbyCriteria.POD_LOCALITY
+	-   NearbyCriteria.POD_CITY
+	-   NearbyCriteria.POD_VILLAGE
 8.  `filter(String)` : This parameter helps you get a specific type of EV charging Station
-    -   `filter` = model:(string);brandId:(string);plugType:(string)
+	-   `filter` = model:(string);brandId:(string);plugType:(string)
 
 
 
@@ -422,7 +423,7 @@ MapmyIndiaNearby.builder()
 4. `street`(String): name of the street. (if applicable)
 5. `subSubLocality`(String): the sub-sub-locality to which the location belongs. (if applicable)
 6. `subLocality`(String): the sub-locality to which the location belongs. (if applicable)
-7. `locality`(String): the locality to which the location belongs. (if applicable) 
+7. `locality`(String): the locality to which the location belongs. (if applicable)
 8. `village`(String): the village to which the location belongs. (if applicable)
 9. `subDistrict`(String): the sub-district to which the location belongs. (if applicable)
 10. `district`(String): the district to which the location belongs. (if applicable)
@@ -435,44 +436,44 @@ MapmyIndiaNearby.builder()
 3.   `totalPages`  (integer): Total number of pages as per page size and no of results.
 4.   `pageSize`  (integer): The number of results per page.
 
-## eLoc 
+## eLoc
 MapmyIndia eloc is a simple, standardized and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The eLoc API can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code or a place_id.
 #### Java
 ~~~java
-MapmyIndiaELoc.builder()  
+MapmyIndiaELoc mapmyIndiaELoc = MapmyIndiaELoc.builder()  
         .setELoc("mmi000")  
-        .build()  
-        .enqueueCall(new Callback<PlaceResponse>() {  
-            @Override  
-            public void onResponse(Call<PlaceResponse> call, Response<PlaceResponse> response) {  
-                //handle response   
-            }  
+        .build();  
+MapmyIndiaELocManager.newInstance(mapmyIndiaELoc).call(new OnResponseCallback<PlaceResponse>() {  
+    @Override  
+  public void onSuccess(PlaceResponse response) {  
+        //Handle Response 
+  }  
   
-            @Override  
-            public void onFailure(Call<PlaceResponse> call, Throwable t) {  
-                t.printStackTrace();  
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+        //Handle Error
+  }  
+});
 ~~~
 #### Kotlin
 ~~~kotlin
-MapmyIndiaELoc.builder()  
+val mapmyIndiaELoc = MapmyIndiaELoc.builder()  
         .setELoc("mmi000")  
         .build()  
-        .enqueueCall(object : Callback<PlaceResponse> {  
+MapmyIndiaELocManager.newInstance(mapmyIndiaELoc).call(object : Callback<PlaceResponse> {  
   
-            override fun onResponse(call: Call<PlaceResponse>, response: Response<PlaceResponse>) {  
+            override fun onSuccess(response: PlaceResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<PlaceResponse>, t: Throwable) {  
-                t.printStackTrace()  
-            }  
+            override fun onError(code: Int, message: String) {  
+                //handle Error 
+            }   
         })
 ~~~
 ### Request Parameter
 #### Mandatory Parameter
 1. `setEloc(String)`: the id or eLoc of the place whose details are required. The 6-digit alphanumeric  
-code for any location. (e.g. mmi000).
+   code for any location. (e.g. mmi000).
 
 ### Response Code (as HTTP response code)
 #### Success:
@@ -525,40 +526,40 @@ code for any location. (e.g. mmi000).
 MapmyIndia Place Details is a simple, standardized and precise pan-India digital address system. Every location has been assigned a unique digital address or an eLoc. The eLoc API can be used to extract the details of a place with the help of its eLoc i.e. a 6 digit code or a place_id.
 #### Java
 ~~~java
-MapmyIndiaPlaceDetail.builder()  
+MapmyIndiaPlaceDetail mapmyIndiaPlaceDetail = MapmyIndiaPlaceDetail.builder()  
         .eLoc("mmi000")  
-        .build()  
-        .enqueueCall(new Callback<PlaceDetailResponse>() {  
-            @Override  
-            public void onResponse(Call<PlaceDetailResponse> call, Response<PlaceDetailResponse> response) {  
-                //handle response   
-            }  
+        .build();  
+MapmyIndiaPlaceDetailManager.newInstance(mapmyIndiaPlaceDetail).call(new OnResponseCallback<PlaceDetailResponse>() {  
+    @Override  
+  public void onSuccess(PlaceDetailResponse response) {  
+        //Handle Response  
+  }  
   
-            @Override  
-            public void onFailure(Call<PlaceDetailResponse> call, Throwable t) {  
-                t.printStackTrace();  
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+       //Handle Error
+  }  
+});
 ~~~
 #### Kotlin
 ~~~kotlin
-MapmyIndiaPlaceDetail.builder()  
+val mapmyIndiaPlaceDetail = MapmyIndiaPlaceDetail.builder()  
         .eLoc("mmi000")  
         .build()  
-        .enqueueCall(object : Callback<PlaceDetailResponse> {  
+MapmyIndiaPlaceDetailManager.newInstance(mapmyIndiaPlaceDetail).call(object : OnResponseCallback<PlaceDetailResponse> {  
   
-            override fun onResponse(call: Call<PlaceDetailResponse>, response: Response<PlaceDetailResponse>) {  
+            override fun onSuccess(response: PlaceDetailResponse) {  
                 //handle response  
             }  
-            override fun onFailure(call: Call<PlaceDetailResponse>, t: Throwable) {  
-                t.printStackTrace()  
+            override fun onError(code: Int, message: String) {  
+                //handle Error 
             }  
         })
 ~~~
 ### Request Parameter
 #### Mandatory Parameter
 1. `eLoc(String)`: the id or eLoc of the place whose details are required. The 6-digit alphanumeric  
-code for any location. (e.g. mmi000).
+   code for any location. (e.g. mmi000).
 
 ### Response Code (as HTTP response code)
 #### Success:
@@ -596,35 +597,36 @@ With POI Along the Route API user will be able to get the details of POIs of a p
 
 #### Java
 ~~~java
-MapmyIndiaPOIAlongRoute.builder()  
-        .category(catCode)  
+MapmyIndiaPOIAlongRoute poiAlongRoute = MapmyIndiaPOIAlongRoute.builder()  
+        .category(catCode)
         .path(path)  
-        .build().enqueueCall(new Callback<POIAlongRouteResponse>() {  
-            @Override  
-            public void onResponse(Call<POIAlongRouteResponse> call, Response<POIAlongRouteResponse> response) {  
-                //handle response
-            }  
+        .build();  
+MapmyIndiaPOIAlongRouteManager.newInstance(poiAlongRoute).call(new OnResponseCallback<POIAlongRouteResponse>() {  
+    @Override  
+  public void onSuccess(POIAlongRouteResponse response) {  
+        //Handle Response  
+  }  
   
-            @Override  
-            public void onFailure(Call<POIAlongRouteResponse> call, Throwable t) {  
-               t.printStackTrace();
-            }  
-        });
+    @Override  
+  public void onError(int code, String message) {  
+        //Handle Error
+  }  
+});
 ~~~
 #### Kotlin
 ~~~kotlin
-MapmyIndiaPOIAlongRoute.builder()  
+val poiAlongRoute = MapmyIndiaPOIAlongRoute.builder()  
         .category(catCode)  
         .path(path)  
         .build()  
-        .enqueueCall(object : Callback<POIAlongRouteResponse> {  
+MapmyIndiaPOIAlongRouteManager.newInstance(poiAlongRoute).call(object : OnResponseCallback<POIAlongRouteResponse> {  
   
-            override fun onResponse(call: Call<POIAlongRouteResponse>, response: Response<POIAlongRouteResponse>) {  
+            override fun onSuccess(response: POIAlongRouteResponse) {  
                 //handle response  
-            }  
-            override fun onFailure(call: Call<POIAlongRouteResponse>, t: Throwable) {  
-                t.printStackTrace()  
-            }  
+            }
+            override fun onError(code: Int, message: String) {  
+                //handle Error 
+            }   
         })
 ~~~
 ### Request Parameter
@@ -670,16 +672,16 @@ MapmyIndiaPOIAlongRoute.builder()
 1. ``suggestedPOIs``(List <``SuggestedPOI``>):  List of Suggested POI location
 
 #### Suggested POI Response parameters
-1. ``distance``(Integer): distance of the POI.  
-2. ``placeId``(String): eLoc of the POI.  
+1. ``distance``(Integer): distance of the POI.
+2. ``placeId``(String): eLoc of the POI.
 3. ``poi``(String): Name of the POI.
 4. ``subSubLocality``(String): Sub sub locality of the POI.
 5. ``subLocality``(String): Sub locality of the POI.
-6. ``locality``(String): Locality of the POI. 
-7. ``city``(String): City of the POI. 
+6. ``locality``(String): Locality of the POI.
+7. ``city``(String): City of the POI.
 8. ``subDistrict``(String): Sub district of the POI.
-9.  ``district``(String): District of the POI. 
-10. ``state``(String): State of the POI. 
+9.  ``district``(String): District of the POI.
+10. ``state``(String): State of the POI.
 11. ``popularName``(String): Popular name of the POI.
 12. ``address``(String): Address of the POI.
 13. ``telNo``(String): Telephone number of the POI.
@@ -692,12 +694,9 @@ MapmyIndiaPOIAlongRoute.builder()
 20. ``brandCode``(String): Brand id of the POI.
 
 
+For any queries and support, please contact:
 
-
-
-For any queries and support, please contact: 
-
-![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite) 
+![Email](https://www.google.com/a/cpanel/mapmyindia.co.in/images/logo.gif?service=google_gsuite)
 Email us at [apisupport@mapmyindia.com](mailto:apisupport@mapmyindia.com)
 
 ![](https://www.mapmyindia.com/api/img/icons/stack-overflow.png)
