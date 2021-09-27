@@ -1,4 +1,5 @@
 
+
 ![MapmyIndia APIs](https://www.mapmyindia.com/api/img/mapmyindia-api.png)  
   
 # MapmyIndia GeoAnalytics  
@@ -127,22 +128,23 @@ Listing API is an API that gives the users information on the different layers &
 It that provide list of attributes along with unique ID. User can get bounding box of the required feature/area as well.  
   
 ~~~java  
-MapmyIndiaGeoAnalyticsList.builder()  
+MapmyIndiaGeoAnalyticsList mapmyIndiaGeoAnalyticsList = MapmyIndiaGeoAnalyticsList.builder()  
         .api("state")  
         .attributes("b_box")  
         .geoBound(geobound)  
         .geoBoundType(geoboundType)  
-        .build().enqueueCall(new Callback<GeoAnalyticsListResponse>() {  
-           @Override  
-           public void onResponse(Call<GeoAnalyticsListResponse> call, Response<GeoAnalyticsListResponse> response) {  
+        .build();
+MapmyIndiaGeoAnalyticsListManager.newInstance(mapmyIndiaGeoAnalyticsList).call(new OnResponseCallback<GeoAnalyticsListResponse>() {  
+    @Override  
+  public void onSuccess(GeoAnalyticsListResponse geoAnalyticsListResponse) {
+  //Handle response
+  } 
+    
+    @Override  
+    public void onError(int i, String s) {  
   
-           }  
-  
-          @Override  
-          public void onFailure(Call<GeoAnalyticsListResponse> call, Throwable t) {  
-  
-          }  
-});  
+    }  
+});
 ~~~  
 ### Request Parameters  
 1. `api(String)`: api layer name (such as state, district, subdistrict, village, pincode etc)  
