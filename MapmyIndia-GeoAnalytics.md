@@ -19,7 +19,7 @@ This API gets the layer specified which is stored in MapmyIndia’s Database and
 ## Add the dependency
 Add below dependency in app level build.gradle file
 ~~~groovy
-implementation 'com.mapmyindia.sdk:geoanalytics-plugin:0.1.0'
+implementation 'com.mapmyindia.sdk:geoanalytics-plugin:0.2.0'
 ~~~
 
 ## Available Geoanalytics Layer  
